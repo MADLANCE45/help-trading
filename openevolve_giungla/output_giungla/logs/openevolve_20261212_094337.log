@@ -1,0 +1,172 @@
+2026-12-12 09:43:37,288 - openevolve.controller - INFO - Logging to output_giungla\logs\openevolve_20261212_094337.log
+2026-12-12 09:43:37,443 - openevolve.controller - INFO - Set random seed to 42 for reproducibility
+2026-12-12 09:43:37,562 - openevolve.llm.openai - INFO - Initialized OpenAI LLM with model: deepseek/deepseek-v3.2
+2026-12-12 09:43:37,562 - openevolve.llm.ensemble - INFO - Initialized LLM ensemble with models: deepseek/deepseek-v3.2 (weight: 1.00)
+2026-12-12 09:43:37,643 - openevolve.prompt.sampler - INFO - Initialized prompt sampler
+2026-12-12 09:43:37,646 - openevolve.prompt.sampler - INFO - Set custom templates: system=evaluator_system_message, user=None
+2026-12-12 09:43:37,646 - openevolve.database - INFO - Initialized program database with 0 programs
+2026-12-12 09:43:37,653 - openevolve.evaluator - INFO - Successfully loaded evaluation function from evaluator.py
+2026-12-12 09:43:37,653 - openevolve.evaluator - INFO - Initialized evaluator with evaluator.py
+2026-12-12 09:43:37,653 - openevolve.controller - INFO - Initialized OpenEvolve with initial_program.py
+2026-12-12 09:43:37,653 - openevolve.controller - INFO - Adding initial program to database
+2026-12-12 09:43:37,749 - openevolve.evaluator - INFO - Evaluated program 68feccc0-e249-409a-a4ed-1b67b69a1df9 in 0.10s: combined_score=0.9390, trade_rate=0.2041, avg_hold_norm=0.1800, profit_factor=1.2070, avg_pnl_pct=3.8700
+2026-12-12 09:43:37,750 - openevolve.database - INFO - New MAP-Elites cell occupied in island 0: {'trade_rate': 5, 'avg_hold_norm': 5}
+2026-12-12 09:43:37,750 - openevolve.controller - INFO - Stored artifacts for initial program
+2026-12-12 09:43:37,764 - openevolve.process_parallel - INFO - Initialized process parallel controller with 1 workers
+2026-12-12 09:43:37,764 - openevolve.process_parallel - INFO - Set max None tasks per child
+2026-12-12 09:43:37,765 - openevolve.process_parallel - INFO - Started process pool with 1 processes
+2026-12-12 09:43:37,765 - openevolve.controller - INFO - Using island-based evolution with 3 islands
+2026-12-12 09:43:37,765 - openevolve.database - INFO - Island Status:
+2026-12-12 09:43:37,765 - openevolve.database - INFO -  * Island 0: 1 programs, best=0.9390, avg=0.9390, diversity=0.00, gen=0 (best: 68feccc0-e249-409a-a4ed-1b67b69a1df9)
+2026-12-12 09:43:37,765 - openevolve.database - INFO -    Island 1: 0 programs, best=0.0000, avg=0.0000, diversity=0.00, gen=0
+2026-12-12 09:43:37,765 - openevolve.database - INFO -    Island 2: 0 programs, best=0.0000, avg=0.0000, diversity=0.00, gen=0
+2026-12-12 09:43:37,765 - openevolve.process_parallel - INFO - Starting process-based evolution from iteration 1 for 40 iterations (total: 41)
+2026-12-12 09:43:37,879 - openevolve.process_parallel - INFO - Early stopping disabled
+2026-12-12 09:44:05,215 - openevolve.database - INFO - New MAP-Elites cell occupied in island 0: {'trade_rate': 9, 'avg_hold_norm': 0}
+2026-12-12 09:44:05,242 - openevolve.process_parallel - INFO - Iteration 1: Program 3a8f08b6-75f0-4deb-bcff-06910873320b (parent: 68feccc0-e249-409a-a4ed-1b67b69a1df9) completed in 25.88s | tokens: 3761 (prompt: 2382, completion: 1379)
+2026-12-12 09:44:05,243 - openevolve.process_parallel - INFO - Metrics: combined_score=2.3995, trade_rate=0.2332, avg_hold_norm=0.1167, profit_factor=1.5120, avg_pnl_pct=6.0300
+2026-12-12 09:44:24,980 - openevolve.database - INFO - New MAP-Elites cell occupied in island 1: {'trade_rate': 9, 'avg_hold_norm': 4}
+2026-12-12 09:44:24,980 - openevolve.process_parallel - INFO - Iteration 2: Program ebd43011-926c-4d01-bb8c-8f9026ccd9ee (parent: 68feccc0-e249-409a-a4ed-1b67b69a1df9) completed in 19.77s | tokens: 3361 (prompt: 2382, completion: 979)
+2026-12-12 09:44:24,980 - openevolve.process_parallel - INFO - Metrics: combined_score=0.4960, trade_rate=0.2624, avg_hold_norm=0.1450, profit_factor=0.9060, avg_pnl_pct=-1.8300
+2026-12-12 09:44:48,783 - openevolve.database - INFO - New MAP-Elites cell occupied in island 2: {'trade_rate': 0, 'avg_hold_norm': 5}
+2026-12-12 09:44:48,783 - openevolve.process_parallel - INFO - Iteration 3: Program 41ef892d-1afb-4131-9f26-e1507adf4bff (parent: 68feccc0-e249-409a-a4ed-1b67b69a1df9) completed in 23.80s | tokens: 3544 (prompt: 2382, completion: 1162)
+2026-12-12 09:44:48,784 - openevolve.process_parallel - INFO - Metrics: combined_score=0.1375, trade_rate=0.0680, avg_hold_norm=0.1506
+2026-12-12 09:45:15,320 - openevolve.database - INFO - New MAP-Elites cell occupied in island 0: {'trade_rate': 0, 'avg_hold_norm': 0}
+2026-12-12 09:45:15,320 - openevolve.process_parallel - INFO - Iteration 4: Program 9800f410-5952-4a3f-a9c5-e233c1fa8009 (parent: 68feccc0-e249-409a-a4ed-1b67b69a1df9) completed in 26.53s | tokens: 5560 (prompt: 4121, completion: 1439)
+2026-12-12 09:45:15,320 - openevolve.process_parallel - INFO - Metrics: combined_score=0.0500, trade_rate=0.0000, avg_hold_norm=0.0000
+2026-12-12 09:45:52,262 - openevolve.database - INFO - New MAP-Elites cell occupied in island 1: {'trade_rate': 3, 'avg_hold_norm': 9}
+2026-12-12 09:45:52,262 - openevolve.process_parallel - INFO - Iteration 5: Program 80c069e3-c089-4e7c-b682-43d91980bdfb (parent: ebd43011-926c-4d01-bb8c-8f9026ccd9ee) completed in 36.94s | tokens: 4284 (prompt: 2820, completion: 1464)
+2026-12-12 09:45:52,262 - openevolve.process_parallel - INFO - Metrics: combined_score=0.1750, trade_rate=0.0972, avg_hold_norm=0.1694
+2026-12-12 09:46:32,769 - openevolve.database - INFO - New MAP-Elites cell occupied in island 2: {'trade_rate': 6, 'avg_hold_norm': 5}
+2026-12-12 09:46:32,770 - openevolve.process_parallel - INFO - Iteration 6: Program 7ba643ea-e15c-48a5-bb75-90b02233dd9d (parent: 41ef892d-1afb-4131-9f26-e1507adf4bff) completed in 40.51s | tokens: 4213 (prompt: 2842, completion: 1371)
+2026-12-12 09:46:32,770 - openevolve.process_parallel - INFO - Metrics: combined_score=0.2625, trade_rate=0.1652, avg_hold_norm=0.0978
+2026-12-12 09:47:09,781 - openevolve.process_parallel - INFO - Iteration 7: Program f7c9fae8-54d5-4a20-a7d8-e673624291da (parent: 68feccc0-e249-409a-a4ed-1b67b69a1df9) completed in 37.01s | tokens: 7623 (prompt: 6000, completion: 1623)
+2026-12-12 09:47:09,781 - openevolve.process_parallel - INFO - Metrics: combined_score=0.0500, trade_rate=0.0000, avg_hold_norm=0.0000
+2026-12-12 09:47:51,619 - openevolve.database - INFO - New MAP-Elites cell occupied in island 1: {'trade_rate': 2, 'avg_hold_norm': 9}
+2026-12-12 09:47:51,620 - openevolve.process_parallel - INFO - Iteration 8: Program 48ec6e7b-bd9e-46ce-b23d-58dde9de8ff1 (parent: ebd43011-926c-4d01-bb8c-8f9026ccd9ee) completed in 41.83s | tokens: 6961 (prompt: 4545, completion: 2416)
+2026-12-12 09:47:51,620 - openevolve.process_parallel - INFO - Metrics: combined_score=0.1250, trade_rate=0.0583, avg_hold_norm=0.1989
+2026-12-12 09:48:28,007 - openevolve.database - INFO - New MAP-Elites cell occupied in island 2: {'trade_rate': 8, 'avg_hold_norm': 5}
+2026-12-12 09:48:28,010 - openevolve.process_parallel - INFO - Iteration 9: Program 26a06fba-b40e-4ab4-83fa-5c8e96c7d11a (parent: 7ba643ea-e15c-48a5-bb75-90b02233dd9d) completed in 36.39s | tokens: 6287 (prompt: 4301, completion: 1986)
+2026-12-12 09:48:28,010 - openevolve.process_parallel - INFO - Metrics: combined_score=2.6910, trade_rate=0.2138, avg_hold_norm=0.1022, profit_factor=1.7120, avg_pnl_pct=7.5800
+2026-12-12 09:49:01,604 - openevolve.process_parallel - INFO - Iteration 10: Program 3adf4280-c9e9-4f74-986d-0f0890d56226 (parent: f7c9fae8-54d5-4a20-a7d8-e673624291da) completed in 33.60s | tokens: 8992 (prompt: 7120, completion: 1872)
+2026-12-12 09:49:01,604 - openevolve.process_parallel - INFO - Metrics: combined_score=0.0500, trade_rate=0.0000, avg_hold_norm=0.0000
+2026-12-12 09:49:01,604 - openevolve.process_parallel - INFO - Checkpoint interval reached at iteration 10
+2026-12-12 09:49:01,605 - openevolve.database - INFO - Island Status:
+2026-12-12 09:49:01,605 - openevolve.database - INFO -  * Island 0: 5 programs, best=2.3995, avg=0.6977, diversity=154.13, gen=4 (best: 3a8f08b6-75f0-4deb-bcff-06910873320b)
+2026-12-12 09:49:01,606 - openevolve.database - INFO -    Island 1: 3 programs, best=0.4960, avg=0.2653, diversity=225.80, gen=3 (best: ebd43011-926c-4d01-bb8c-8f9026ccd9ee)
+2026-12-12 09:49:01,606 - openevolve.database - INFO -    Island 2: 3 programs, best=2.6910, avg=1.0303, diversity=0.40, gen=3 (best: 26a06fba-b40e-4ab4-83fa-5c8e96c7d11a)
+2026-12-12 09:49:01,617 - openevolve.database - INFO - Saved database with 11 programs to output_giungla\checkpoints\checkpoint_10
+2026-12-12 09:49:01,619 - openevolve.controller - INFO - Saved best program at checkpoint 10 with metrics: combined_score=2.6910, trade_rate=0.2138, avg_hold_norm=0.1022, profit_factor=1.7120, avg_pnl_pct=7.5800
+2026-12-12 09:49:01,619 - openevolve.controller - INFO - Saved checkpoint at iteration 10 to output_giungla\checkpoints\checkpoint_10
+2026-12-12 09:49:28,064 - openevolve.process_parallel - INFO - Iteration 11: Program 79291826-7e72-44a0-88f9-922595afd330 (parent: ebd43011-926c-4d01-bb8c-8f9026ccd9ee) completed in 26.44s | tokens: 8729 (prompt: 7266, completion: 1463)
+2026-12-12 09:49:28,064 - openevolve.process_parallel - INFO - Metrics: combined_score=0.1250, trade_rate=0.0583, avg_hold_norm=0.1989
+2026-12-12 09:50:11,377 - openevolve.database - INFO - New MAP-Elites cell occupied in island 2: {'trade_rate': 8, 'avg_hold_norm': 4}
+2026-12-12 09:50:11,377 - openevolve.process_parallel - INFO - Iteration 12: Program 57e51b2c-d7b7-4ee0-8ccd-528c7b2ee50a (parent: 41ef892d-1afb-4131-9f26-e1507adf4bff) completed in 43.32s | tokens: 8815 (prompt: 6510, completion: 2305)
+2026-12-12 09:50:11,377 - openevolve.process_parallel - INFO - Metrics: combined_score=1.9498, trade_rate=0.2138, avg_hold_norm=0.0961, profit_factor=1.4030, avg_pnl_pct=4.5500
+2026-12-12 09:52:00,511 - openevolve.process_parallel - INFO - Iteration 13: Program 2ed9f00a-e8ce-496e-938c-5c4d6b1eb7cf (parent: 3a8f08b6-75f0-4deb-bcff-06910873320b) completed in 109.14s | tokens: 10943 (prompt: 8334, completion: 2609)
+2026-12-12 09:52:00,511 - openevolve.process_parallel - INFO - Metrics: combined_score=0.0500, trade_rate=0.0000, avg_hold_norm=0.0000
+2026-12-12 09:52:35,769 - openevolve.database - INFO - New MAP-Elites cell occupied in island 1: {'trade_rate': 9, 'avg_hold_norm': 6}
+2026-12-12 09:52:35,769 - openevolve.process_parallel - INFO - Iteration 14: Program 426af24b-ebc8-49ca-94a8-9b3aa727a7db (parent: 79291826-7e72-44a0-88f9-922595afd330) completed in 35.26s | tokens: 10263 (prompt: 8429, completion: 1834)
+2026-12-12 09:52:35,769 - openevolve.process_parallel - INFO - Metrics: combined_score=0.1000, trade_rate=0.3207, avg_hold_norm=0.1194, profit_factor=0.7090, avg_pnl_pct=-4.9800
+2026-12-12 09:53:18,740 - openevolve.database - INFO - New MAP-Elites cell occupied in island 2: {'trade_rate': 1, 'avg_hold_norm': 3}
+2026-12-12 09:53:18,741 - openevolve.process_parallel - INFO - Iteration 15: Program 1ac1cba4-39bc-4774-9aef-3e9f7a8fb9eb (parent: 57e51b2c-d7b7-4ee0-8ccd-528c7b2ee50a) completed in 42.96s | tokens: 9722 (prompt: 8196, completion: 1526)
+2026-12-12 09:53:18,741 - openevolve.process_parallel - INFO - Metrics: combined_score=0.1125, trade_rate=0.0486, avg_hold_norm=0.0722
+2026-12-12 09:53:44,230 - openevolve.process_parallel - INFO - Iteration 16: Program 540ce553-0b3d-42ea-9c8d-67cc77189736 (parent: 68feccc0-e249-409a-a4ed-1b67b69a1df9) completed in 25.50s | tokens: 9659 (prompt: 8246, completion: 1413)
+2026-12-12 09:53:44,231 - openevolve.process_parallel - INFO - Metrics: combined_score=0.0500, trade_rate=0.0000, avg_hold_norm=0.0000
+2026-12-12 09:54:08,971 - openevolve.database - INFO - New MAP-Elites cell occupied in island 1: {'trade_rate': 1, 'avg_hold_norm': 9}
+2026-12-12 09:54:08,972 - openevolve.process_parallel - INFO - Iteration 17: Program 51b720cf-ee49-41c1-bef4-444f66863412 (parent: ebd43011-926c-4d01-bb8c-8f9026ccd9ee) completed in 24.74s | tokens: 10980 (prompt: 9355, completion: 1625)
+2026-12-12 09:54:08,972 - openevolve.process_parallel - INFO - Metrics: combined_score=0.1250, trade_rate=0.0583, avg_hold_norm=0.2178
+2026-12-12 09:54:40,308 - openevolve.database - INFO - New MAP-Elites cell occupied in island 2: {'trade_rate': 9, 'avg_hold_norm': 4}
+2026-12-12 09:54:40,309 - openevolve.process_parallel - INFO - Iteration 18: Program 54936d6c-895e-42eb-a02a-49a9a42e0b18 (parent: 7ba643ea-e15c-48a5-bb75-90b02233dd9d) completed in 31.32s | tokens: 10681 (prompt: 8768, completion: 1913)
+2026-12-12 09:54:40,309 - openevolve.process_parallel - INFO - Metrics: combined_score=0.5952, trade_rate=0.3887, avg_hold_norm=0.0956, profit_factor=0.9540, avg_pnl_pct=-0.6100
+2026-12-12 09:55:20,636 - openevolve.database - INFO - New MAP-Elites cell occupied in island 0: {'trade_rate': 0, 'avg_hold_norm': 5}
+2026-12-12 09:55:20,636 - openevolve.process_parallel - INFO - Iteration 19: Program 95b35c43-a681-41ce-ac7e-1a93b42f5d8a (parent: 540ce553-0b3d-42ea-9c8d-67cc77189736) completed in 40.33s | tokens: 10281 (prompt: 8349, completion: 1932)
+2026-12-12 09:55:20,636 - openevolve.process_parallel - INFO - Metrics: combined_score=0.0625, trade_rate=0.0097, avg_hold_norm=0.1111
+2026-12-12 09:56:00,515 - openevolve.database - INFO - New MAP-Elites cell occupied in island 1: {'trade_rate': 2, 'avg_hold_norm': 7}
+2026-12-12 09:56:00,516 - openevolve.process_parallel - INFO - Iteration 20: Program 8d6c8769-2591-4119-b689-10a164743b35 (parent: ebd43011-926c-4d01-bb8c-8f9026ccd9ee) completed in 39.89s | tokens: 12863 (prompt: 10437, completion: 2426)
+2026-12-12 09:56:00,516 - openevolve.process_parallel - INFO - Metrics: combined_score=0.1875, trade_rate=0.1069, avg_hold_norm=0.1667
+2026-12-12 09:56:00,516 - openevolve.process_parallel - INFO - Checkpoint interval reached at iteration 20
+2026-12-12 09:56:00,517 - openevolve.database - INFO - Island Status:
+2026-12-12 09:56:00,517 - openevolve.database - INFO -  * Island 0: 8 programs, best=2.3995, avg=0.4564, diversity=209.50, gen=7 (best: 3a8f08b6-75f0-4deb-bcff-06910873320b)
+2026-12-12 09:56:00,517 - openevolve.database - INFO -    Island 1: 7 programs, best=0.4960, avg=0.1905, diversity=47.08, gen=7 (best: ebd43011-926c-4d01-bb8c-8f9026ccd9ee)
+2026-12-12 09:56:00,517 - openevolve.database - INFO -    Island 2: 6 programs, best=2.6910, avg=0.9581, diversity=0.22, gen=6 (best: 26a06fba-b40e-4ab4-83fa-5c8e96c7d11a)
+2026-12-12 09:56:00,537 - openevolve.database - INFO - Saved database with 21 programs to output_giungla\checkpoints\checkpoint_20
+2026-12-12 09:56:00,539 - openevolve.controller - INFO - Saved best program at checkpoint 20 with metrics: combined_score=2.6910, trade_rate=0.2138, avg_hold_norm=0.1022, profit_factor=1.7120, avg_pnl_pct=7.5800
+2026-12-12 09:56:00,539 - openevolve.controller - INFO - Saved checkpoint at iteration 20 to output_giungla\checkpoints\checkpoint_20
+2026-12-12 09:56:36,709 - openevolve.database - INFO - Island 2 MAP-Elites cell replaced: {'trade_rate': 9, 'avg_hold_norm': 4} (fitness: 0.595 -> 0.596)
+2026-12-12 09:56:36,710 - openevolve.process_parallel - INFO - Iteration 21: Program 4407626d-127f-4cda-b853-675fde5eae31 (parent: 41ef892d-1afb-4131-9f26-e1507adf4bff) completed in 36.19s | tokens: 11692 (prompt: 9545, completion: 2147)
+2026-12-12 09:56:36,710 - openevolve.process_parallel - INFO - Metrics: combined_score=0.5956, trade_rate=0.3887, avg_hold_norm=0.1028, profit_factor=0.9550, avg_pnl_pct=-0.5900
+2026-12-12 09:57:10,078 - openevolve.database - INFO - New MAP-Elites cell occupied in island 0: {'trade_rate': 5, 'avg_hold_norm': 1}
+2026-12-12 09:57:10,079 - openevolve.process_parallel - INFO - Iteration 22: Program 060b1f87-e0ab-49d6-a4c7-7476f83bd899 (parent: 3a8f08b6-75f0-4deb-bcff-06910873320b) completed in 33.35s | tokens: 11358 (prompt: 9639, completion: 1719)
+2026-12-12 09:57:10,079 - openevolve.process_parallel - INFO - Metrics: combined_score=0.8541, trade_rate=0.2041, avg_hold_norm=0.0394, profit_factor=0.9840, avg_pnl_pct=-0.1700
+2026-12-12 09:59:01,246 - openevolve.database - INFO - New MAP-Elites cell occupied in island 1: {'trade_rate': 4, 'avg_hold_norm': 6}
+2026-12-12 09:59:01,246 - openevolve.process_parallel - INFO - Iteration 23: Program 6318ccfd-ef33-43c2-bde5-8d399b4978c2 (parent: 48ec6e7b-bd9e-46ce-b23d-58dde9de8ff1) completed in 111.18s | tokens: 12316 (prompt: 9522, completion: 2794)
+2026-12-12 09:59:01,247 - openevolve.process_parallel - INFO - Metrics: combined_score=0.2875, trade_rate=0.1846, avg_hold_norm=0.1389
+2026-12-12 09:59:33,362 - openevolve.process_parallel - INFO - Iteration 24: Program 798b9e85-b499-49e2-9b71-ee9b798ae94a (parent: 1ac1cba4-39bc-4774-9aef-3e9f7a8fb9eb) completed in 32.10s | tokens: 11494 (prompt: 9545, completion: 1949)
+2026-12-12 09:59:33,363 - openevolve.process_parallel - INFO - Metrics: combined_score=0.5169, trade_rate=0.4859, avg_hold_norm=0.1033, profit_factor=0.9800, avg_pnl_pct=-0.2800
+2026-12-12 10:00:15,367 - openevolve.process_parallel - INFO - Iteration 25: Program aa598008-b4a1-4026-b930-9bfb29a73e6a (parent: 95b35c43-a681-41ce-ac7e-1a93b42f5d8a) completed in 42.00s | tokens: 12315 (prompt: 9678, completion: 2637)
+2026-12-12 10:00:15,367 - openevolve.process_parallel - INFO - Metrics: combined_score=0.8565, trade_rate=0.2527, avg_hold_norm=0.1133, profit_factor=1.1840, avg_pnl_pct=2.5600
+2026-12-12 10:00:56,198 - openevolve.database - INFO - New MAP-Elites cell occupied in island 1: {'trade_rate': 5, 'avg_hold_norm': 6}
+2026-12-12 10:00:56,199 - openevolve.process_parallel - INFO - Iteration 26: Program 96329aff-c335-4c25-9906-b88024108957 (parent: 80c069e3-c089-4e7c-b682-43d91980bdfb) completed in 40.84s | tokens: 12800 (prompt: 10309, completion: 2491)
+2026-12-12 10:00:56,199 - openevolve.process_parallel - INFO - Metrics: combined_score=0.4960, trade_rate=0.2624, avg_hold_norm=0.1450, profit_factor=0.9060, avg_pnl_pct=-1.8300
+2026-12-12 10:01:30,275 - openevolve.database - INFO - New MAP-Elites cell occupied in island 2: {'trade_rate': 4, 'avg_hold_norm': 4}
+2026-12-12 10:01:30,275 - openevolve.process_parallel - INFO - Iteration 27: Program 553188a3-5a7a-47c2-a246-d5409a4ba8e5 (parent: 798b9e85-b499-49e2-9b71-ee9b798ae94a) completed in 34.08s | tokens: 12559 (prompt: 10493, completion: 2066)
+2026-12-12 10:01:30,276 - openevolve.process_parallel - INFO - Metrics: combined_score=2.5285, trade_rate=0.2138, avg_hold_norm=0.0911, profit_factor=1.6090, avg_pnl_pct=6.0400
+2026-12-12 10:02:24,401 - openevolve.process_parallel - INFO - Iteration 28: Program 00d2be92-1ac4-4836-bfb0-366efef89467 (parent: 060b1f87-e0ab-49d6-a4c7-7476f83bd899) completed in 54.12s | tokens: 12619 (prompt: 10494, completion: 2125)
+2026-12-12 10:02:24,401 - openevolve.process_parallel - INFO - Metrics: combined_score=0.0500, trade_rate=0.0000, avg_hold_norm=0.0000
+2026-12-12 10:02:58,627 - openevolve.database - INFO - New MAP-Elites cell occupied in island 1: {'trade_rate': 5, 'avg_hold_norm': 5}
+2026-12-12 10:02:58,627 - openevolve.process_parallel - INFO - Iteration 29: Program 8f324efc-9db4-4022-84e8-3513cc4ecc06 (parent: 79291826-7e72-44a0-88f9-922595afd330) completed in 34.21s | tokens: 12078 (prompt: 10251, completion: 1827)
+2026-12-12 10:02:58,627 - openevolve.process_parallel - INFO - Metrics: combined_score=0.1000, trade_rate=0.2624, avg_hold_norm=0.1161, profit_factor=0.8000, avg_pnl_pct=-3.2500
+2026-12-12 10:03:48,620 - openevolve.database - INFO - Island 2 MAP-Elites cell replaced: {'trade_rate': 4, 'avg_hold_norm': 4} (fitness: 2.529 -> 2.691)
+2026-12-12 10:03:48,620 - openevolve.process_parallel - INFO - Iteration 30: Program ba5c5155-bf32-4fa1-84b4-7d15a8ccbd8f (parent: 1ac1cba4-39bc-4774-9aef-3e9f7a8fb9eb) completed in 50.00s | tokens: 11664 (prompt: 9639, completion: 2025)
+2026-12-12 10:03:48,620 - openevolve.process_parallel - INFO - Metrics: combined_score=2.6910, trade_rate=0.2138, avg_hold_norm=0.1022, profit_factor=1.7120, avg_pnl_pct=7.5800
+2026-12-12 10:03:48,620 - openevolve.process_parallel - INFO - Checkpoint interval reached at iteration 30
+2026-12-12 10:03:48,621 - openevolve.database - INFO - Island Status:
+2026-12-12 10:03:48,621 - openevolve.database - INFO -  * Island 0: 11 programs, best=2.3995, avg=0.4920, diversity=141.43, gen=10 (best: 3a8f08b6-75f0-4deb-bcff-06910873320b)
+2026-12-12 10:03:48,621 - openevolve.database - INFO -    Island 1: 10 programs, best=0.4960, avg=0.2217, diversity=11.77, gen=10 (best: ebd43011-926c-4d01-bb8c-8f9026ccd9ee)
+2026-12-12 10:03:48,621 - openevolve.database - INFO -    Island 2: 8 programs, best=2.6910, avg=1.1196, diversity=0.22, gen=10 (best: 26a06fba-b40e-4ab4-83fa-5c8e96c7d11a)
+2026-12-12 10:03:48,656 - openevolve.database - INFO - Saved database with 29 programs to output_giungla\checkpoints\checkpoint_30
+2026-12-12 10:03:48,658 - openevolve.controller - INFO - Saved best program at checkpoint 30 with metrics: combined_score=2.6910, trade_rate=0.2138, avg_hold_norm=0.1022, profit_factor=1.7120, avg_pnl_pct=7.5800
+2026-12-12 10:03:48,659 - openevolve.controller - INFO - Saved checkpoint at iteration 30 to output_giungla\checkpoints\checkpoint_30
+2026-12-12 10:04:32,681 - openevolve.database - INFO - New MAP-Elites cell occupied in island 0: {'trade_rate': 4, 'avg_hold_norm': 1}
+2026-12-12 10:04:32,682 - openevolve.process_parallel - INFO - Iteration 31: Program 345ce82f-569a-401c-ad21-2828695bcc6a (parent: 3a8f08b6-75f0-4deb-bcff-06910873320b) completed in 44.06s | tokens: 12605 (prompt: 10192, completion: 2413)
+2026-12-12 10:04:32,682 - openevolve.process_parallel - INFO - Metrics: combined_score=0.8541, trade_rate=0.2041, avg_hold_norm=0.0394, profit_factor=0.9840, avg_pnl_pct=-0.1700
+2026-12-12 10:06:14,244 - openevolve.database - INFO - New MAP-Elites cell occupied in island 1: {'trade_rate': 5, 'avg_hold_norm': 4}
+2026-12-12 10:06:14,244 - openevolve.database - INFO - Island 1 MAP-Elites coverage reached 10.0% (10/100 cells)
+2026-12-12 10:06:14,244 - openevolve.process_parallel - INFO - Iteration 32: Program 8274824d-b209-4da1-bff3-03c686f4563b (parent: 8d6c8769-2591-4119-b689-10a164743b35) completed in 101.56s | tokens: 12529 (prompt: 10284, completion: 2245)
+2026-12-12 10:06:14,244 - openevolve.process_parallel - INFO - Metrics: combined_score=0.9707, trade_rate=0.2624, avg_hold_norm=0.0872, profit_factor=1.1990, avg_pnl_pct=2.5300
+2026-12-12 10:06:47,041 - openevolve.process_parallel - INFO - Iteration 33: Program fd9712a6-137b-4643-81aa-8736b24d0b02 (parent: 1ac1cba4-39bc-4774-9aef-3e9f7a8fb9eb) completed in 32.80s | tokens: 11672 (prompt: 9547, completion: 2125)
+2026-12-12 10:06:47,042 - openevolve.process_parallel - INFO - Metrics: combined_score=0.5235, trade_rate=0.4859, avg_hold_norm=0.1017, profit_factor=0.9860, avg_pnl_pct=-0.1900
+2026-12-12 10:07:15,961 - openevolve.process_parallel - INFO - Iteration 34: Program 76ed56a2-eea5-4917-af58-7656ee3d4634 (parent: 540ce553-0b3d-42ea-9c8d-67cc77189736) completed in 28.91s | tokens: 10860 (prompt: 9150, completion: 1710)
+2026-12-12 10:07:15,961 - openevolve.process_parallel - INFO - Metrics: combined_score=0.8565, trade_rate=0.2527, avg_hold_norm=0.1133, profit_factor=1.1840, avg_pnl_pct=2.5600
+2026-12-12 10:07:54,244 - openevolve.database - INFO - New MAP-Elites cell occupied in island 1: {'trade_rate': 2, 'avg_hold_norm': 6}
+2026-12-12 10:07:54,244 - openevolve.process_parallel - INFO - Iteration 35: Program de1c95e6-187a-4741-9096-d5652f3c50ca (parent: 8f324efc-9db4-4022-84e8-3513cc4ecc06) completed in 38.29s | tokens: 13059 (prompt: 11103, completion: 1956)
+2026-12-12 10:07:54,244 - openevolve.process_parallel - INFO - Metrics: combined_score=0.1875, trade_rate=0.1069, avg_hold_norm=0.1467
+2026-12-12 10:08:36,006 - openevolve.process_parallel - INFO - Iteration 36: Program 74ce76fa-91c7-4e20-8bde-d5c917499641 (parent: 41ef892d-1afb-4131-9f26-e1507adf4bff) completed in 41.76s | tokens: 11424 (prompt: 9649, completion: 1775)
+2026-12-12 10:08:36,007 - openevolve.process_parallel - INFO - Metrics: combined_score=2.6770, trade_rate=0.2138, avg_hold_norm=0.1000, profit_factor=1.7020, avg_pnl_pct=7.4800
+2026-12-12 10:09:21,569 - openevolve.process_parallel - INFO - Iteration 37: Program 41369496-bdbd-4ab1-81ca-17fa802f0c22 (parent: 00d2be92-1ac4-4836-bfb0-366efef89467) completed in 45.57s | tokens: 12638 (prompt: 10190, completion: 2448)
+2026-12-12 10:09:21,569 - openevolve.process_parallel - INFO - Metrics: combined_score=0.8565, trade_rate=0.2527, avg_hold_norm=0.1133, profit_factor=1.1840, avg_pnl_pct=2.5600
+2026-12-12 10:10:14,234 - openevolve.database - INFO - New MAP-Elites cell occupied in island 1: {'trade_rate': 5, 'avg_hold_norm': 3}
+2026-12-12 10:10:14,234 - openevolve.process_parallel - INFO - Iteration 38: Program b5e2260f-fc2a-4de2-904a-beac904001c2 (parent: 8274824d-b209-4da1-bff3-03c686f4563b) completed in 52.66s | tokens: 12963 (prompt: 11076, completion: 1887)
+2026-12-12 10:10:14,235 - openevolve.process_parallel - INFO - Metrics: combined_score=0.8873, trade_rate=0.2624, avg_hold_norm=0.0750, profit_factor=1.1910, avg_pnl_pct=2.4400
+2026-12-12 10:10:51,394 - openevolve.database - INFO - New MAP-Elites cell occupied in island 2: {'trade_rate': 5, 'avg_hold_norm': 4}
+2026-12-12 10:10:51,394 - openevolve.process_parallel - INFO - Iteration 39: Program 1478f9e7-d864-4812-b239-91692ccfae45 (parent: 7ba643ea-e15c-48a5-bb75-90b02233dd9d) completed in 37.16s | tokens: 11664 (prompt: 9547, completion: 2117)
+2026-12-12 10:10:51,394 - openevolve.process_parallel - INFO - Metrics: combined_score=0.4697, trade_rate=0.2721, avg_hold_norm=0.1072, profit_factor=1.2340, avg_pnl_pct=2.7200
+2026-12-12 10:11:38,963 - openevolve.database - INFO - New MAP-Elites cell occupied in island 0: {'trade_rate': 4, 'avg_hold_norm': 5}
+2026-12-12 10:11:38,963 - openevolve.process_parallel - INFO - Iteration 40: Program 68008aac-627f-4f93-9c09-4e93ed84eb2a (parent: 68feccc0-e249-409a-a4ed-1b67b69a1df9) completed in 47.57s | tokens: 12115 (prompt: 9877, completion: 2238)
+2026-12-12 10:11:38,963 - openevolve.process_parallel - INFO - Metrics: combined_score=2.3995, trade_rate=0.2332, avg_hold_norm=0.1167, profit_factor=1.5120, avg_pnl_pct=6.0300
+2026-12-12 10:11:38,964 - openevolve.process_parallel - INFO - Checkpoint interval reached at iteration 40
+2026-12-12 10:11:38,964 - openevolve.database - INFO - Island Status:
+2026-12-12 10:11:38,964 - openevolve.database - INFO -  * Island 0: 15 programs, best=2.3995, avg=0.6919, diversity=94.13, gen=14 (best: 3a8f08b6-75f0-4deb-bcff-06910873320b)
+2026-12-12 10:11:38,964 - openevolve.database - INFO -    Island 1: 13 programs, best=0.9707, avg=0.3279, diversity=11.77, gen=13 (best: 8274824d-b209-4da1-bff3-03c686f4563b)
+2026-12-12 10:11:38,964 - openevolve.database - INFO -    Island 2: 11 programs, best=2.6910, avg=1.1479, diversity=0.18, gen=13 (best: 26a06fba-b40e-4ab4-83fa-5c8e96c7d11a)
+2026-12-12 10:11:39,003 - openevolve.database - INFO - Saved database with 39 programs to output_giungla\checkpoints\checkpoint_40
+2026-12-12 10:11:39,004 - openevolve.controller - INFO - Saved best program at checkpoint 40 with metrics: combined_score=2.6910, trade_rate=0.2138, avg_hold_norm=0.1022, profit_factor=1.7120, avg_pnl_pct=7.5800
+2026-12-12 10:11:39,005 - openevolve.controller - INFO - Saved checkpoint at iteration 40 to output_giungla\checkpoints\checkpoint_40
+2026-12-12 10:11:39,040 - openevolve.database - INFO - Saved database with 39 programs to output_giungla\checkpoints\checkpoint_40
+2026-12-12 10:11:39,041 - openevolve.controller - INFO - Saved best program at checkpoint 40 with metrics: combined_score=2.6910, trade_rate=0.2138, avg_hold_norm=0.1022, profit_factor=1.7120, avg_pnl_pct=7.5800
+2026-12-12 10:11:39,041 - openevolve.controller - INFO - Saved checkpoint at iteration 40 to output_giungla\checkpoints\checkpoint_40
+2026-12-12 10:11:39,052 - openevolve.process_parallel - INFO - Stopped process pool
+2026-12-12 10:11:39,053 - openevolve.controller - INFO - Using tracked best program: 26a06fba-b40e-4ab4-83fa-5c8e96c7d11a
+2026-12-12 10:11:39,053 - openevolve.controller - INFO - Evolution complete. Best program has metrics: combined_score=2.6910, trade_rate=0.2138, avg_hold_norm=0.1022, profit_factor=1.7120, avg_pnl_pct=7.5800
+2026-12-12 10:11:39,055 - openevolve.controller - INFO - Saved best program to output_giungla\best\best_program.py with program info to output_giungla\best\best_program_info.json

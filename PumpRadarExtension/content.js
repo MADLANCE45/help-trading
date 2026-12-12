@@ -572,6 +572,35 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         setTimeout(() => { if (document.body.contains(squeezeBox)) squeezeBox.remove(); }, 15000);
     });
+    // =========================================================
+    // ⚡ ALLARME LIVE ARBITRAGGIO CROSS-DEX (Da arb_scanner.js)
+    // =========================================================
+    socket.off('arb_opportunity_found');
+    socket.on('arb_opportunity_found', (arb) => {
+        let arbBox = document.getElementById('arb-live-toast');
+        if (!arbBox) {
+            arbBox = document.createElement('div');
+            arbBox.id = 'arb-live-toast';
+            arbBox.style.cssText = `
+                position: fixed; top: 15px; right: 15px; width: 290px;
+                background: #08120c; border: 1px solid #00e676; border-left: 4px solid #00ffcc;
+                padding: 10px; border-radius: 8px; z-index: 2147483647;
+                color: #fff; font-family: monospace; font-size: 0.75em;
+                box-shadow: 0 8px 25px rgba(0,0,0,0.85);
+            `;
+            document.body.appendChild(arbBox);
+        }
+        arbBox.innerHTML = `
+            <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+                <b style="color:#00e676;">⚡ ARB CROSS-DEX (${arb.latencyMs}ms)</b>
+                <span id="close-arb-toast" style="cursor:pointer; color:#888;">✕</span>
+            </div>
+            <div>TOKEN: <b>${arb.symbol}</b> | ${arb.route}</div>
+            <div style="color:#00ffcc; font-weight:bold; margin-top:4px;">NETTO STIMATO: +${arb.netSol} SOL ($${arb.netUsd})</div>
+        `;
+        document.getElementById('close-arb-toast').onclick = () => arbBox.remove();
+        setTimeout(() => { if (document.body.contains(arbBox)) arbBox.remove(); }, 10000);
+    });
     let orderFlowWindow = [];
     window.liveMetrics = { history: [], buyVol: 0, sellVol: 0, buyPressure: 50 };
     window.paperPosition = { active: false, entrySol: 0, pnlSol: 0 };

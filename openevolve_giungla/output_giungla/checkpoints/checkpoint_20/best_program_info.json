@@ -1,0 +1,16 @@
+{
+  "id": "26a06fba-b40e-4ab4-83fa-5c8e96c7d11a",
+  "generation": 3,
+  "iteration": 9,
+  "current_iteration": 20,
+  "metrics": {
+    "combined_score": 2.691,
+    "trade_rate": 0.2138,
+    "avg_hold_norm": 0.1022,
+    "profit_factor": 1.712,
+    "avg_pnl_pct": 7.58
+  },
+  "language": "python",
+  "timestamp": 1797065308.0003326,
+  "saved_at": 1797065760.5392134
+}

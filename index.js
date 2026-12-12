@@ -1044,8 +1044,8 @@ JSON FORMAT:
         // =================================================================
         // COPILOT AI ENGINE (ZERO GPT-4o PESANTE)
         // =================================================================
-        let requestedModel = req.headers['x-ai-model'] || "deepseek/deepseek-chat";
-        let primaryModel = "deepseek/deepseek-chat";
+        let requestedModel = req.headers['x-ai-model'] || "deepseek/deepseek-v3.2";
+        let primaryModel = "deepseek/deepseek-v3.2";
         let fallbackModel = "openai/gpt-4o-mini";
 
         if (authStatus.plan === 'premium' || authStatus.plan === 'admin') {
@@ -1054,7 +1054,7 @@ JSON FORMAT:
             } else if (requestedModel.includes("mini")) {
                 primaryModel = "openai/gpt-4o-mini";
             } else {
-                primaryModel = "deepseek/deepseek-chat";
+                primaryModel = "deepseek/deepseek-v3.2";
             }
         }
 
@@ -2518,9 +2518,9 @@ JSON FORMAT:
         // =================================================================
         // ESECUZIONE CHIAMATA IA (CON SCUDO ANTI-CRASH INTEGRATO)
         // =================================================================
-        let requestedModel = req.headers['x-ai-model'] || "deepseek/deepseek-chat";
+        let requestedModel = req.headers['x-ai-model'] || "deepseek/deepseek-v3.2";
         
-        let primaryModel = "deepseek/deepseek-chat";
+        let primaryModel = "deepseek/deepseek-v3.2";
         let fallbackModel = "openai/gpt-4o-mini";
 
         if (authStatus.plan === 'premium' || authStatus.plan === 'admin') {
@@ -2529,9 +2529,9 @@ JSON FORMAT:
                 fallbackModel = "openai/gpt-4o-mini";
             } else if (requestedModel.includes("mini")) {
                 primaryModel = "openai/gpt-4o-mini";
-                fallbackModel = "deepseek/deepseek-chat";
+                fallbackModel = "deepseek/deepseek-v3.2";
             } else {
-                primaryModel = "deepseek/deepseek-chat";
+                primaryModel = "deepseek/deepseek-v3.2";
                 fallbackModel = "openai/gpt-4o-mini";
             }
         }
@@ -4638,9 +4638,12 @@ Reply ONLY with valid JSON:
         return res.json({ success: false, error: "ERRORE ANALISI: " + e.message });
     }
 });
+const { avviaModuloArbitraggio } = require('./arb/arb_scanner');
+avviaModuloArbitraggio(app, io, () => macroMarketData.solPriceUsd || 140);
 // Ascolta sulla porta 3000 (dove punta il dominio pubblico di Railway)
-server.listen(3000, "0.0.0.0", () => {
-    console.log(`🚀 Server Radar avviato sulla porta principale 3000`);
+const ACTIVE_PORT = process.env.PORT || 3000;
+server.listen(ACTIVE_PORT, "0.0.0.0", () => {
+    console.log(`🚀 Server Radar + Arbitraggio attivo sulla porta ${ACTIVE_PORT}`);
 });
 
 // Se Railway inietta anche una porta secondaria (es. 8080), ascolta anche lì per evitare errori 502

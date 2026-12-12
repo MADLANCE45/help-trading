@@ -28,5 +28,14 @@
   },
   "engines": {
     "node": "22.x"
-  }
+  },
+  "devDependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MADLANCE45/help-trading.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MADLANCE45/help-trading/issues"
+  },
+  "homepage": "https://github.com/MADLANCE45/help-trading#readme"
 }

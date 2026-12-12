@@ -1,0 +1,41 @@
+max_iterations: 40
+checkpoint_interval: 10
+diff_based_evolution: true
+max_code_length: 8000
+
+llm:
+  api_base: "https://openrouter.ai/api/v1"
+  api_key: ${OPENROUTER_API_KEY}
+  models:
+    - name: "deepseek/deepseek-v3.2"
+      weight: 1.0
+  temperature: 0.7
+  max_tokens: 4096
+
+prompt:
+  num_top_programs: 3
+  num_diverse_programs: 2
+  include_artifacts: true
+  system_message: |
+    You are an elite quantitative researcher evolving a Python trading strategy for Pump.fun Solana bonding curves.
+    The evaluator simulates realistic 0.15 SOL trades (1.25% fee per side + gas + 1.5s entry latency + 5s exit ticks + extra -3% slippage on violent dumps >= 8 SOL sell).
+    Crucially, the evaluator splits the training data into two chronological halves (FOLD_A and FOLD_B) and rewards ONLY strategies that stay profitable across BOTH folds with low drawdown and >= 20 trades.
+
+    CRITICAL RULES:
+    1. Keep should_enter and should_exit SIMPLE, interpretable, and general (avoid hyperspecific decimals or memorizing single tokens).
+    2. Never confuse entry features `f["curvePct"]` with live tick `tick["curvePct"]` inside should_exit.
+    3. Handle -1 values safely (e.g., `f["top5Pct"] > 0 and f["top5Pct"] > X`).
+    4. Use only standard Python built-ins inside the EVOLVE-BLOCK (no external imports or file I/O).
+    5. Inspect the evaluator `feedback` artifact carefully to cut rug patterns seen in `Worst` trades and balance FOLD_A vs FOLD_B consistency.
+
+database:
+  population_size: 80
+  num_islands: 3
+  migration_interval: 15
+  feature_dimensions:
+    - "trade_rate"
+    - "avg_hold_norm"
+
+evaluator:
+  timeout: 20
+  cascade_evaluation: false
