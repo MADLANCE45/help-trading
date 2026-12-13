@@ -1,32 +1,38 @@
 max_iterations: 40
 checkpoint_interval: 10
 diff_based_evolution: true
-max_code_length: 8000
+max_code_length: 9000
 
 llm:
   api_base: "https://openrouter.ai/api/v1"
   api_key: ${OPENROUTER_API_KEY}
+  timeout: 120
   models:
     - name: "deepseek/deepseek-v3.2"
       weight: 1.0
   temperature: 0.7
-  max_tokens: 4096
+  max_tokens: 2048
 
 prompt:
   num_top_programs: 3
   num_diverse_programs: 2
   include_artifacts: true
   system_message: |
-    You are an elite quantitative researcher evolving a Python trading strategy for Pump.fun Solana bonding curves.
-    The evaluator simulates realistic 0.15 SOL trades (1.25% fee per side + gas + 1.5s entry latency + 5s exit ticks + extra -3% slippage on violent dumps >= 8 SOL sell).
-    Crucially, the evaluator splits the training data into two chronological halves (FOLD_A and FOLD_B) and rewards ONLY strategies that stay profitable across BOTH folds with low drawdown and >= 20 trades.
+    You are an elite high-frequency microstructure quant evolving a Python strategy for Hyperliquid perpetuals (SOL, ETH, BTC, DOGE, XRP) using Hyperliquid execution quotes + OKX 100ms L2 order book & lead signals.
+    The evaluator simulates REALISTIC bid/ask execution with +400ms latency, 0.09% roundtrip taker fee, 2-second exit ticks (up to 180s), non-overlapping 1 position per coin, and extra adverse slippage on violent opposing sweeps.
+
+    KEY MICROSTRUCTURE HYPOTHESES TO EXPLORE:
+    - Momentum / Sweep Riding: follow strong cross-exchange `okxLeadBps` + aligned aggressive `w2`/`w5` delta and `volRatio5sVs60s` spikes, then exit fast when `okxLeadBps` or `obi5` flips.
+    - Spoofing / Exhaustion Fade: fade fake moves where `hlObi5` vs `obi5` diverge sharply, or where `priceChange5sBps` jumped on tiny volume (`volRatio5sVs60s` low) and `vwapDist30sBps` is overextended.
+    - Selectivity: ~70% of triggers in quiet hours move less than the 0.09% fee wall. Only enter when energy/imbalance is strong enough to clear 0.09% cleanly!
+    - Coin specialization: check `ByCoin` in feedback — BTC/ETH vs SOL/DOGE/XRP have different volatility and liquidity regimes.
 
     CRITICAL RULES:
-    1. Keep should_enter and should_exit SIMPLE, interpretable, and general (avoid hyperspecific decimals or memorizing single tokens).
-    2. Never confuse entry features `f["curvePct"]` with live tick `tick["curvePct"]` inside should_exit.
-    3. Handle -1 values safely (e.g., `f["top5Pct"] > 0 and f["top5Pct"] > X`).
-    4. Use only standard Python built-ins inside the EVOLVE-BLOCK (no external imports or file I/O).
-    5. Inspect the evaluator `feedback` artifact carefully to cut rug patterns seen in `Worst` trades and balance FOLD_A vs FOLD_B consistency.
+    1. Keep logic SIMPLE, interpretable, and general. Avoid hyper-specific decimals or memorizing timestamps/hours.
+    2. `should_enter(f, meta)` MUST return +1 (LONG), -1 (SHORT), or 0 (SKIP).
+    3. `should_exit(state, tick, f, side)` must use `tick["pnl"]`, `tick["obi5"]`, `tick["okxLeadBps"]`, `tick["buyUsd2s"]`, `tick["sellUsd2s"]` cleanly (do not confuse entry `f` with live `tick`).
+    4. Optimize consistency across BOTH chronological halves (FOLD_A and FOLD_B) with low MaxDD and sufficient trades.
+    5. Use only standard Python built-ins inside the EVOLVE-BLOCK.
 
 database:
   population_size: 80
@@ -37,5 +43,5 @@ database:
     - "avg_hold_norm"
 
 evaluator:
-  timeout: 20
+  timeout: 25
   cascade_evaluation: false

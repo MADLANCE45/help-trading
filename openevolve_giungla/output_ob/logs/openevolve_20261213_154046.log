@@ -1,0 +1,40 @@
+2026-12-13 15:40:46,177 - openevolve.controller - INFO - Logging to output_ob\logs\openevolve_20261213_154046.log
+2026-12-13 15:40:46,341 - openevolve.controller - INFO - Set random seed to 42 for reproducibility
+2026-12-13 15:40:46,553 - openevolve.llm.openai - INFO - Initialized OpenAI LLM with model: deepseek/deepseek-v3.2
+2026-12-13 15:40:46,554 - openevolve.llm.ensemble - INFO - Initialized LLM ensemble with models: deepseek/deepseek-v3.2 (weight: 1.00)
+2026-12-13 15:40:46,635 - openevolve.prompt.sampler - INFO - Initialized prompt sampler
+2026-12-13 15:40:46,638 - openevolve.prompt.sampler - INFO - Set custom templates: system=evaluator_system_message, user=None
+2026-12-13 15:40:46,638 - openevolve.database - INFO - Initialized program database with 0 programs
+2026-12-13 15:40:46,645 - openevolve.evaluator - INFO - Successfully loaded evaluation function from evaluator.py
+2026-12-13 15:40:46,645 - openevolve.evaluator - INFO - Initialized evaluator with evaluator.py
+2026-12-13 15:40:46,645 - openevolve.controller - INFO - Initialized OpenEvolve with initial_program.py
+2026-12-13 15:40:46,645 - openevolve.controller - INFO - Adding initial program to database
+2026-12-13 15:40:46,851 - openevolve.evaluator - INFO - Evaluated program 2063387b-730b-4688-958b-080dad3ed6f4 in 0.21s: combined_score=0.1000, trade_rate=1.0000, avg_hold_norm=0.2622, profit_factor=0.1610, avg_pnl_pct=-0.0584
+2026-12-13 15:40:46,851 - openevolve.database - INFO - New MAP-Elites cell occupied in island 0: {'trade_rate': 5, 'avg_hold_norm': 5}
+2026-12-13 15:40:46,852 - openevolve.controller - INFO - Stored artifacts for initial program
+2026-12-13 15:40:46,865 - openevolve.process_parallel - INFO - Initialized process parallel controller with 1 workers
+2026-12-13 15:40:46,866 - openevolve.process_parallel - INFO - Set max None tasks per child
+2026-12-13 15:40:46,866 - openevolve.process_parallel - INFO - Started process pool with 1 processes
+2026-12-13 15:40:46,866 - openevolve.controller - INFO - Using island-based evolution with 3 islands
+2026-12-13 15:40:46,867 - openevolve.database - INFO - Island Status:
+2026-12-13 15:40:46,867 - openevolve.database - INFO -  * Island 0: 1 programs, best=0.1000, avg=0.1000, diversity=0.00, gen=0 (best: 2063387b-730b-4688-958b-080dad3ed6f4)
+2026-12-13 15:40:46,867 - openevolve.database - INFO -    Island 1: 0 programs, best=0.0000, avg=0.0000, diversity=0.00, gen=0
+2026-12-13 15:40:46,867 - openevolve.database - INFO -    Island 2: 0 programs, best=0.0000, avg=0.0000, diversity=0.00, gen=0
+2026-12-13 15:40:46,867 - openevolve.process_parallel - INFO - Starting process-based evolution from iteration 1 for 40 iterations (total: 41)
+2026-12-13 15:40:46,969 - openevolve.process_parallel - INFO - Early stopping disabled
+2026-12-13 15:44:41,681 - openevolve.database - INFO - New MAP-Elites cell occupied in island 0: {'trade_rate': 0, 'avg_hold_norm': 0}
+2026-12-13 15:44:41,681 - openevolve.process_parallel - INFO - Iteration 1: Program d40a9cec-ed4d-4d1b-9111-fd91f9d32a48 (parent: 2063387b-730b-4688-958b-080dad3ed6f4) completed in 233.28s | tokens: 5387 (prompt: 3533, completion: 1854)
+2026-12-13 15:44:41,681 - openevolve.process_parallel - INFO - Metrics: combined_score=0.1000, trade_rate=0.4875, avg_hold_norm=0.0278, profit_factor=0.0010, avg_pnl_pct=-0.0979
+2026-12-13 15:46:21,297 - openevolve.database - INFO - New MAP-Elites cell occupied in island 1: {'trade_rate': 0, 'avg_hold_norm': 1}
+2026-12-13 15:46:21,297 - openevolve.process_parallel - INFO - Iteration 2: Program 3424b2de-c32f-481a-81e5-ae2495086216 (parent: 2063387b-730b-4688-958b-080dad3ed6f4) completed in 99.61s | tokens: 5060 (prompt: 3533, completion: 1527)
+2026-12-13 15:46:21,297 - openevolve.process_parallel - INFO - Metrics: combined_score=0.1000, trade_rate=0.1673, avg_hold_norm=0.0683, profit_factor=0.0220, avg_pnl_pct=-0.0691
+2026-12-13 15:47:31,853 - openevolve.controller - INFO - Received signal 2, initiating graceful shutdown...
+2026-12-13 15:47:31,853 - openevolve.process_parallel - INFO - Graceful shutdown requested...
+2026-12-13 15:47:31,853 - openevolve.process_parallel - INFO - Shutdown requested, canceling remaining evaluations...
+2026-12-13 15:47:31,853 - openevolve.process_parallel - INFO - ✅ Evolution completed - Shutdown requested
+2026-12-13 15:47:31,875 - openevolve.process_parallel - INFO - 📊 Total LLM Token Usage (2 calls): total_tokens=10447 (prompt_tokens=7066, completion_tokens=3381)
+2026-12-13 15:47:31,875 - openevolve.controller - INFO - Evolution stopped due to shutdown request
+2026-12-13 15:47:31,887 - openevolve.process_parallel - INFO - Stopped process pool
+2026-12-13 15:47:31,887 - openevolve.controller - INFO - Using tracked best program: 2063387b-730b-4688-958b-080dad3ed6f4
+2026-12-13 15:47:31,888 - openevolve.controller - INFO - Evolution complete. Best program has metrics: combined_score=0.1000, trade_rate=1.0000, avg_hold_norm=0.2622, profit_factor=0.1610, avg_pnl_pct=-0.0584
+2026-12-13 15:47:31,889 - openevolve.controller - INFO - Saved best program to output_ob\best\best_program.py with program info to output_ob\best\best_program_info.json

@@ -141,16 +141,29 @@ function pushHistoryIfDue(st, now) {
     if (st.mid <= 0 || now - st.lastHistTs < 250) return;
     st.lastHistTs = now;
     const useOkx = (now - st.okxLastTs < 5000) && st.okxBidDepth5 > 0;
+    const basisBps = (useOkx && st.okxMid > 0) ? ((st.okxMid - st.mid) / st.mid) * 10_000 : null;
     st.history.push({
         ts: now,
         mid: st.mid,
         obi5: useOkx ? st.okxObi5 : st.hlObi5,
         bidDepth5: useOkx ? st.okxBidDepth5 : st.hlBidDepth5Usd,
-        askDepth5: useOkx ? st.okxAskDepth5 : st.hlAskDepth5Usd
+        askDepth5: useOkx ? st.okxAskDepth5 : st.hlAskDepth5Usd,
+        basisBps
     });
     while (st.history.length > 0 && now - st.history[0].ts > 65_000) {
         st.history.shift();
     }
+}
+
+function getAvgBasisBps(st) {
+    let sum = 0, cnt = 0;
+    for (let i = 0; i < st.history.length; i++) {
+        if (st.history[i].basisBps !== null && st.history[i].basisBps !== undefined) {
+            sum += st.history[i].basisBps;
+            cnt++;
+        }
+    }
+    return cnt >= 15 ? sum / cnt : null;
 }
 
 function calcolaFeatureOB(st, now) {
@@ -177,7 +190,9 @@ function calcolaFeatureOB(st, now) {
     const avg5sUsd60 = w60.totalUsd / 12;
     const volRatio5sVs60s = avg5sUsd60 > 0 ? r2(w5.totalUsd / avg5sUsd60) : 0;
     const vwapDist30sBps = (w30.vwap > 0) ? r2(((st.mid - w30.vwap) / w30.vwap) * 10_000) : 0;
-    const okxLeadBps = (useOkx && st.mid > 0) ? r2(((st.okxMid - st.mid) / st.mid) * 10_000) : 0;
+    const rawBasisBps = (useOkx && st.mid > 0) ? ((st.okxMid - st.mid) / st.mid) * 10_000 : 0;
+    const avgBasisBps = getAvgBasisBps(st);
+    const okxLeadBps = (useOkx && avgBasisBps !== null) ? r2(rawBasisBps - avgBasisBps) : 0;
 
     const dirScore = w5.deltaUsd !== 0 ? w5.deltaUsd : currObi5;
 
@@ -274,7 +289,9 @@ function avviaRegistrazione(st, triggerReason, featuresAtTrigger) {
             const now = Date.now();
             const useOkx = (now - st.okxLastTs < 5000) && st.okxMid > 0;
             const obiNow = r3(useOkx ? st.okxObi5 : st.hlObi5);
-            const leadNow = (useOkx && liveQ.mid > 0) ? r2(((st.okxMid - liveQ.mid) / liveQ.mid) * 10_000) : 0;
+            const avgB = getAvgBasisBps(st);
+            const rawB = (useOkx && liveQ.mid > 0) ? ((st.okxMid - liveQ.mid) / liveQ.mid) * 10_000 : 0;
+            const leadNow = (useOkx && avgB !== null) ? r2(rawB - avgB) : 0;
 
             rec.path2s.push([
                 elapsedSec,
