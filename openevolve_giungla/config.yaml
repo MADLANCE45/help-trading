@@ -1,6 +1,6 @@
 max_iterations: 40
 checkpoint_interval: 10
-diff_based_evolution: true
+diff_based_evolution: false
 max_code_length: 9000
 
 llm:
@@ -11,28 +11,28 @@ llm:
     - name: "deepseek/deepseek-v3.2"
       weight: 1.0
   temperature: 0.7
-  max_tokens: 2048
+  max_tokens: 4096
 
 prompt:
   num_top_programs: 3
   num_diverse_programs: 2
   include_artifacts: true
   system_message: |
-    You are an elite high-frequency microstructure quant evolving a Python strategy for Hyperliquid perpetuals (SOL, ETH, BTC, DOGE, XRP) using Hyperliquid execution quotes + OKX 100ms L2 order book & lead signals.
-    The evaluator simulates REALISTIC bid/ask execution with +400ms latency, 0.09% roundtrip taker fee, 2-second exit ticks (up to 180s), non-overlapping 1 position per coin, and extra adverse slippage on violent opposing sweeps.
+    You are an elite quantitative crypto researcher evolving a 15-minute swing/momentum strategy across BTC, ETH, SOL, DOGE, XRP, and SUI perpetuals.
+    The evaluator simulates realistic next-bar-open entries, 0.09% roundtrip taker fee + 0.02%-0.05% slippage, pessimistic intrabar SL/TP checks, and 15m bar-close exits up to 8 hours (32 bars).
+    All features (15m OHLCV, Funding Rate, 1H Open Interest, 1H Taker Buy/Sell Volume) are strictly aligned with zero lookahead bias.
 
-    KEY MICROSTRUCTURE HYPOTHESES TO EXPLORE:
-    - Momentum / Sweep Riding: follow strong cross-exchange `okxLeadBps` + aligned aggressive `w2`/`w5` delta and `volRatio5sVs60s` spikes, then exit fast when `okxLeadBps` or `obi5` flips.
-    - Spoofing / Exhaustion Fade: fade fake moves where `hlObi5` vs `obi5` diverge sharply, or where `priceChange5sBps` jumped on tiny volume (`volRatio5sVs60s` low) and `vwapDist30sBps` is overextended.
-    - Selectivity: ~70% of triggers in quiet hours move less than the 0.09% fee wall. Only enter when energy/imbalance is strong enough to clear 0.09% cleanly!
-    - Coin specialization: check `ByCoin` in feedback — BTC/ETH vs SOL/DOGE/XRP have different volatility and liquidity regimes.
+    HIGH-VALUE MARKET MECHANICS TO EXPLORE:
+    - Liquidation / OI Squeeze: extreme `fundingZ` + crowding (`oiChange4hPct` or `oiChange24hPct`) followed by aggressive `takerBuyRatio1h` reversal and candle confirmation (`bodyRatio`, `ret1bPct`).
+    - Volatility Breakout / Wave Riding: strong `emaTrendAtr` + `volRatio20` expansion + aligned `takerBuyRatio1h` and `oiChange1hPct`, using ATR-scaled `sl_pct` and `tp_pct` so BTC and altcoins (SOL, DOGE, SUI) are sized proportionally to volatility.
+    - Exhaustion Fade: overextended `zScore20` / `distEma20Atr` with wick rejection (`upperWickRatio` / `lowerWickRatio`) and declining `oiChange1hPct` (positions closing out).
+    - Consistency: the evaluator splits the 42-day training period into FOLD_A (21d) and FOLD_B (21d) and rewards strategies that stay profitable across BOTH halves with >= 45 trades and low MaxDD.
 
     CRITICAL RULES:
-    1. Keep logic SIMPLE, interpretable, and general. Avoid hyper-specific decimals or memorizing timestamps/hours.
-    2. `should_enter(f, meta)` MUST return +1 (LONG), -1 (SHORT), or 0 (SKIP).
-    3. `should_exit(state, tick, f, side)` must use `tick["pnl"]`, `tick["obi5"]`, `tick["okxLeadBps"]`, `tick["buyUsd2s"]`, `tick["sellUsd2s"]` cleanly (do not confuse entry `f` with live `tick`).
-    4. Optimize consistency across BOTH chronological halves (FOLD_A and FOLD_B) with low MaxDD and sufficient trades.
-    5. Use only standard Python built-ins inside the EVOLVE-BLOCK.
+    1. Keep rules clean, general, and ATR-normalized. Never memorize hours/days or overly specific magic decimals.
+    2. `should_enter(f, meta)` must return `(side, sl_pct, tp_pct)` with `side in (1, -1)` or `0` to skip.
+    3. `should_exit(state, bar, f, side)` uses `bar["pnl"]`, `bar["barsHeld"]`, `bar["takerBuyRatio1h"]`, `bar["oiChange1hPct"]`.
+    4. Use only standard Python built-ins inside the EVOLVE-BLOCK.
 
 database:
   population_size: 80

@@ -1,81 +1,86 @@
-# initial_program.py — Strategia iniziale Order Book Microstructure (LONG / SHORT)
+# initial_program.py — Strategia iniziale Swing 15m (OHLCV + Funding + OI + Taker Flow)
 
 # EVOLVE-BLOCK-START
-def should_enter(f: dict, meta: dict) -> int:
+def should_enter(f: dict, meta: dict):
     """
-    Restituisce:
-      +1 per LONG (cavalca onda rialzista o fade di sell-off finto)
-      -1 per SHORT (cavalca onda ribassista o fade di pump finto)
-       0 per SALTARE
+    Restituisce (side, sl_pct, tp_pct) oppure 0 per saltare:
+      side:   +1 (LONG), -1 (SHORT), 0 (SKIP)
+      sl_pct: stop-loss intrabar in % (es. 1.1 = -1.1%)
+      tp_pct: take-profit intrabar in % (es. 2.2 = +2.2%)
 
-    Campi principali in f:
-      coin ("SOL"|"ETH"|"BTC"|"DOGE"|"XRP"), hourUtc (0..23), triggerSide ("UP"|"DOWN"),
-      midPrice, spreadBps, obi3, obi5, hlObi5, wallRatio, okxLeadBps,
-      obi5Change5s, bidDepthChange5sPct, askDepthChange5sPct,
-      hlBidDepth5Usd, hlAskDepth5Usd,
-      priceChange2sBps, priceChange5sBps, priceChange10sBps, priceChange30sBps,
-      vwapDist30sBps, volRatio5sVs60s,
-      w2 / w5 / w10 / w30: {buys, sells, totalTrades, buyUsd, sellUsd, deltaUsd, buyPressure, maxTradeUsd}
-    Campi in meta:
-      triggerReason ("VOL_BURST"|"PRICE_SWEEP"|"OBI_SHOCK"|"LEAD_SHOCK"),
-      entrySlippage400msBps
+    Feature disponibili in f (calcolate solo su dati chiusi, zero lookahead):
+      coin ("BTC"|"ETH"|"SOL"|"DOGE"|"XRP"|"SUI"), hourUtc (0..23), dayOfWeek (0..6),
+      close, atr14Pct (ATR14 in % del prezzo), rangeAtr, bodyRatio (-1..1),
+      upperWickRatio, lowerWickRatio,
+      ret1bPct (15m), ret4bPct (1h), ret16bPct (4h), ret48bPct (12h), ret96bPct (24h),
+      distEma20Atr, distEma50Atr, emaTrendAtr, rsi14 (0..100), zScore20,
+      volRatio20 (vol 15m vs media 20 bar), volRatio4b (vol 1h vs media 24h),
+      fundingPct (% per 8h, es. -0.02), fundingZ,
+      oiChange1hPct, oiChange4hPct, oiChange24hPct,
+      takerBuyRatio1h (0..1), takerBuyRatio4h (0..1)
     """
-    # Evita spread anomali o ingressi inseguiti troppo tardi
-    if f["spreadBps"] > 3.0:
+    atr = f["atr14Pct"]
+    # Salta mercati troppo morti dove lo 0.11% di attrito pesa troppo
+    if atr < 0.25:
         return 0
 
-    lead = f["okxLeadBps"]
-    obi = f["obi5"]
-    vol_ratio = f["volRatio5sVs60s"]
-    bp5 = f["w5"]["buyPressure"]
+    sl = max(0.55, min(2.8, atr * 2.2))
+    tp = max(1.10, min(5.5, atr * 4.2))
 
-    # Cavalca onda rialzista: OKX tira su + flusso/book coerenti
-    if lead >= 2.8 and (obi >= 0.15 or bp5 >= 65) and vol_ratio >= 0.4:
-        return 1
+    # 1. Breakout con espansione di Open Interest + flusso Taker aggressivo
+    if (
+        f["emaTrendAtr"] > 0.4
+        and f["ret4bPct"] > atr * 1.2
+        and f["oiChange4hPct"] > 0.6
+        and f["takerBuyRatio1h"] > 0.56
+        and f["volRatio20"] > 1.4
+        and f["rsi14"] < 74
+    ):
+        return (1, sl, tp)
 
-    # Cavalca onda ribassista: OKX tira giù + flusso/book coerenti
-    if lead <= -2.8 and (obi <= -0.15 or bp5 <= 35) and vol_ratio >= 0.4:
-        return -1
+    if (
+        f["emaTrendAtr"] < -0.4
+        and f["ret4bPct"] < -atr * 1.2
+        and f["oiChange4hPct"] > 0.6
+        and f["takerBuyRatio1h"] < 0.44
+        and f["volRatio20"] > 1.4
+        and f["rsi14"] > 26
+    ):
+        return (-1, sl, tp)
 
-    # Sweep violento con esplosione di volume relativo
-    if vol_ratio >= 3.0:
-        if f["priceChange5sBps"] >= 3.5 and bp5 >= 75 and obi >= 0.2:
-            return 1
-        if f["priceChange5sBps"] <= -3.5 and bp5 <= 25 and obi <= -0.2:
-            return -1
+    # 2. Short / Long Squeeze su Funding estremo + inversione di flusso Taker
+    if f["fundingZ"] <= -1.6 and f["takerBuyRatio1h"] > 0.57 and f["ret1bPct"] > 0.15:
+        return (1, sl * 0.9, tp * 1.1)
+
+    if f["fundingZ"] >= 1.6 and f["takerBuyRatio1h"] < 0.43 and f["ret1bPct"] < -0.15:
+        return (-1, sl * 0.9, tp * 1.1)
 
     return 0
 
 
-def should_exit(state: dict, tick: dict, f: dict, side: int) -> bool:
+def should_exit(state: dict, bar: dict, f: dict, side: int) -> bool:
     """
-    Chiamata ogni 2 secondi su path2s (2..180s) finché non restituisce True.
-    side:  +1 (LONG) oppure -1 (SHORT)
-    tick:  sec, pnl (% netto DOPO 0.09% fee taker A/R e spread reale),
-           obi5, buyUsd2s, sellUsd2s, okxLeadBps
-    state: peakPnl, minPnl, prevPnl, ticksInProfit, totalBuySinceEntry, totalSellSinceEntry
+    Chiamata alla chiusura di ogni barra 15m se non sono già scattati SL o TP intrabar.
+    state: barsHeld, peakPnl, minPnl, prevPnl, slPct, tpPct
+    bar:   barsHeld, pnl (% netto dopo fee+slippage), close, atr14Pct,
+           oiChange1hPct, takerBuyRatio1h, fundingPct
     """
-    pnl = tick["pnl"]
-    sec = tick["sec"]
+    pnl = bar["pnl"]
+    held = bar["barsHeld"]
 
-    # Take profit secco + trailing rapido per incassare prima del rientro
-    if pnl >= 0.20:
-        return True
-    if state["peakPnl"] >= 0.09 and pnl <= state["peakPnl"] - 0.04:
+    # Trailing stop dinamico dopo +0.9% netto
+    if state["peakPnl"] >= 0.90 and pnl <= state["peakPnl"] * 0.55:
         return True
 
-    # Stop loss stretto (niente speranze)
-    if pnl <= -0.16:
-        return True
+    # Chiusura anticipata se il flusso Taker gira nettamente contro dopo almeno 3 barre (45m)
+    if held >= 3:
+        if side == 1 and bar["takerBuyRatio1h"] < 0.40 and pnl < 0.25:
+            return True
+        if side == -1 and bar["takerBuyRatio1h"] > 0.60 and pnl < 0.25:
+            return True
 
-    # Fuga immediata se il lead OKX si gira violentemente contro
-    if side == 1 and tick["okxLeadBps"] <= -3.0 and pnl > -0.02:
-        return True
-    if side == -1 and tick["okxLeadBps"] >= 3.0 and pnl > -0.02:
-        return True
-
-    # Taglia i trade morti che non partono entro 45 secondi
-    if sec >= 45 and state["peakPnl"] < 0.03:
+    # Time exit: se dopo 16 barre (4 ore) non ha fatto strada, libera il capitale
+    if held >= 16 and pnl < 0.20:
         return True
 
     return False
