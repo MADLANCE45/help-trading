@@ -1,0 +1,37 @@
+name: PaperBot XSec6
+
+on:
+  schedule:
+    - cron: "5 8 * * *"   # Gira ogni giorno alle 08:05 UTC; lo script ribilancia solo se >= 44h (ogni 48h esatte)
+  workflow_dispatch:       # Permette il test manuale dal tab Actions di GitHub
+
+permissions:
+  contents: write
+
+jobs:
+  rebalance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run Paper Bot & Check OKX
+        working-directory: openevolve_giungla  # Rimuovi questa riga se paper_bot_xsec.py è nella root del repo
+        run: |
+          if [ ! -f paper_xsec_state.json ]; then
+            python paper_bot_xsec.py --init --capital 300 --rebalance
+          else
+            python paper_bot_xsec.py --rebalance
+          fi
+          python paper_bot_xsec.py --status
+
+      - name: Commit state & history
+        working-directory: openevolve_giungla  # Rimuovi anche qui se è nella root del repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add paper_xsec_state.json paper_xsec_history.csv
+          git diff --cached --quiet || (git commit -m "chore: paper rebalance update" && git push)
