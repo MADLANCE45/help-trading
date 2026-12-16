@@ -1,66 +1,66 @@
 {
   "initial_capital": 300.0,
   "leverage": 1.0,
-  "wallet_balance": 299.86499866730946,
+  "wallet_balance": 299.86500318802297,
   "peak_equity": 300.0,
-  "max_dd_pct": 0.05571916728625108,
-  "last_rebalance_ts": 1797345738245,
+  "max_dd_pct": 0.05833023208314596,
+  "last_rebalance_ts": 1797427579199,
   "rebalance_count": 1,
   "longs": [
     "PEPE",
-    "BCH",
+    "ARB",
     "LTC",
-    "ETH",
-    "ADA"
+    "SUI",
+    "WLD"
   ],
   "shorts": [
-    "UNI",
     "BTC",
-    "NEAR",
     "LINK",
+    "NEAR",
+    "ADA",
     "XRP"
   ],
   "positions": {
     "ADA": {
-      "qty": 248.03637866887144,
-      "entry_px": 0.121
+      "qty": -250.52192066805847,
+      "entry_px": 0.1197
     },
-    "BCH": {
-      "qty": 0.16558575962467226,
-      "entry_px": 181.18
+    "ARB": {
+      "qty": 301.3107015517501,
+      "entry_px": 0.09957
     },
     "BTC": {
-      "qty": -0.0006671714930964431,
-      "entry_px": 44965.9
-    },
-    "ETH": {
-      "qty": 0.021647598740109752,
-      "entry_px": 1385.84
+      "qty": -0.0006842152678075576,
+      "entry_px": 43845.8
     },
     "LINK": {
       "qty": -4.313753684664606,
       "entry_px": 6.954
     },
     "LTC": {
-      "qty": 0.7593975446146058,
-      "entry_px": 39.51
+      "qty": 0.7323324789454412,
+      "entry_px": 40.97
     },
     "NEAR": {
-      "qty": -13.018008244738555,
-      "entry_px": 2.304
+      "qty": -13.55319629545968,
+      "entry_px": 2.213
     },
     "PEPE": {
-      "qty": 8477569.76333451,
-      "entry_px": 3.5388e-06
+      "qty": 8325585.913108635,
+      "entry_px": 3.6034e-06
     },
-    "UNI": {
-      "qty": -7.793219898688141,
-      "entry_px": 3.849
+    "SUI": {
+      "qty": 57.53188225141433,
+      "entry_px": 0.5215
+    },
+    "WLD": {
+      "qty": 159.8721023181455,
+      "entry_px": 0.1877
     },
     "XRP": {
-      "qty": -40.02935486023084,
-      "entry_px": 0.7494
+      "qty": -40.90816117815505,
+      "entry_px": 0.7333
     }
   },
-  "last_equity": 299.8328
+  "last_equity": 299.825
 }

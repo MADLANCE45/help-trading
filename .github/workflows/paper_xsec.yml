@@ -2,8 +2,8 @@ name: PaperBot XSec6
 
 on:
   schedule:
-    - cron: "5 8 * * *"   # Gira ogni giorno alle 08:05 UTC; lo script ribilancia solo se >= 44h (ogni 48h esatte)
-  workflow_dispatch:       # Permette il test manuale dal tab Actions di GitHub
+    - cron: "5 8 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -18,8 +18,8 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Run Paper Bot & Check OKX
-        working-directory: openevolve_giungla  # Rimuovi questa riga se paper_bot_xsec.py è nella root del repo
+      - name: Run Bot A (XSec #6 Puro)
+        working-directory: openevolve_giungla
         run: |
           if [ ! -f paper_xsec_state.json ]; then
             python paper_bot_xsec.py --init --capital 300 --rebalance
@@ -28,10 +28,23 @@ jobs:
           fi
           python paper_bot_xsec.py --status
 
-      - name: Commit state & history
-        working-directory: openevolve_giungla  # Rimuovi anche qui se è nella root del repo
+      - name: Run Bot B (XSec #6 + DeepSeek V4.1 Flash Veto)
+        working-directory: openevolve_giungla
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          DEEPSEEK_MODEL: "deepseek/deepseek-v4.1-flash-1214"
+        run: |
+          if [ ! -f paper_xsec_ai_state.json ]; then
+            python paper_bot_xsec_ai.py --init --capital 300 --rebalance
+          else
+            python paper_bot_xsec_ai.py --rebalance
+          fi
+          python paper_bot_xsec_ai.py --status
+
+      - name: Commit state & history (Bot A + Bot B)
+        working-directory: openevolve_giungla
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add paper_xsec_state.json paper_xsec_history.csv
-          git diff --cached --quiet || (git commit -m "chore: paper rebalance update" && git push)
+          git add paper_xsec_state.json paper_xsec_history.csv paper_xsec_ai_state.json paper_xsec_ai_history.csv paper_xsec_ai_decisions.jsonl
+          git diff --cached --quiet || (git commit -m "chore: paper rebalance A/B update" && git push)

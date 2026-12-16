@@ -1,0 +1,2 @@
+timestamp_utc,rebal_num,equity,period_pnl_pct,cum_pnl_pct,max_dd_pct,funding_pnl,fees_paid,spread_cost,turnover_pct,vetoes_count,vetoed_coins,ai_cost_usd,longs,shorts
+2026-12-16 13:18:54,1,299.8249,0.000,-0.058,0.058,0.0000,0.1350,0.0401,100.00,0,,0.001813,PEPE|ARB|LTC|SUI|WLD,BTC|LINK|NEAR|ADA|XRP
