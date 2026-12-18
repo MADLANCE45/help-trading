@@ -1,33 +1,29 @@
 {
   "initial_capital": 300.0,
   "leverage": 1.0,
-  "wallet_balance": 299.86500318802297,
-  "peak_equity": 300.0,
+  "wallet_balance": 305.80356625937173,
+  "peak_equity": 304.33623245090695,
   "max_dd_pct": 0.05833023208314596,
-  "last_rebalance_ts": 1797427579199,
-  "rebalance_count": 1,
+  "last_rebalance_ts": 1797605182176,
+  "rebalance_count": 2,
   "longs": [
     "PEPE",
-    "ARB",
+    "WLD",
     "LTC",
-    "SUI",
-    "WLD"
+    "FIL",
+    "BCH"
   ],
   "shorts": [
-    "BTC",
-    "LINK",
     "NEAR",
-    "ADA",
-    "XRP"
+    "LINK",
+    "XRP",
+    "BTC",
+    "ADA"
   ],
   "positions": {
     "ADA": {
       "qty": -250.52192066805847,
       "entry_px": 0.1197
-    },
-    "ARB": {
-      "qty": 301.3107015517501,
-      "entry_px": 0.09957
     },
     "BTC": {
       "qty": -0.0006842152678075576,
@@ -49,18 +45,22 @@
       "qty": 8325585.913108635,
       "entry_px": 3.6034e-06
     },
-    "SUI": {
-      "qty": 57.53188225141433,
-      "entry_px": 0.5215
-    },
     "WLD": {
-      "qty": 159.8721023181455,
+      "qty": 135.20116566956736,
       "entry_px": 0.1877
     },
     "XRP": {
       "qty": -40.90816117815505,
       "entry_px": 0.7333
+    },
+    "BCH": {
+      "qty": 0.17435943781254454,
+      "entry_px": 174.59
+    },
+    "FIL": {
+      "qty": 70.96524641683901,
+      "entry_px": 0.429
     }
   },
-  "last_equity": 299.825
+  "last_equity": 304.3362
 }

@@ -1,2 +1,3 @@
 timestamp_utc,rebal_num,equity,period_pnl_pct,cum_pnl_pct,max_dd_pct,funding_pnl,fees_paid,spread_cost,turnover_pct,longs,shorts
 2026-12-16 13:26:19,1,299.8250,0.000,-0.058,0.058,0.0000,0.1350,0.0400,100.00,PEPE|ARB|LTC|SUI|WLD,BTC|LINK|NEAR|ADA|XRP
+2026-12-18 14:46:22,2,304.3362,1.505,1.445,0.058,0.0621,0.0592,0.0100,43.18,PEPE|WLD|LTC|FIL|BCH,NEAR|LINK|XRP|BTC|ADA
