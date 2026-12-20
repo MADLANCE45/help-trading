@@ -42,9 +42,25 @@ jobs:
           python paper_bot_xsec_ai.py --status
 
       - name: Commit state & history (Bot A + Bot B)
+        id: commit_step
         working-directory: openevolve_giungla
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add paper_xsec_state.json paper_xsec_history.csv paper_xsec_ai_state.json paper_xsec_ai_history.csv paper_xsec_ai_decisions.jsonl
-          git diff --cached --quiet || (git commit -m "chore: paper rebalance A/B update" && git push)
+          if git diff --cached --quiet; then
+            echo "changed=false" >> $GITHUB_OUTPUT
+          else
+            git commit -m "chore: paper rebalance A/B update"
+            git push
+            echo "changed=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Notify Telegram
+        if: always()
+        working-directory: openevolve_giungla
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python notify_telegram.py "${{ job.status }}" "${{ steps.commit_step.outputs.changed || 'false' }}"

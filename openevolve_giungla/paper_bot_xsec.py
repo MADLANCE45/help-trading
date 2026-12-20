@@ -363,6 +363,12 @@ def cmd_rebalance(force: bool = False):
             if f and f["vol_usd_24h"] >= MIN_VOL_24H_USD:
                 active.append((c, f))
         if len(active) < TOP_K * 2 + 2:
+            active = [
+                (c, sdata["feat"][ts])
+                for c, sdata in series_map.items()
+                if ts in sdata["feat"] and sdata["feat"][ts]["vol_usd_24h"] >= 10_000_000.0
+            ]
+        if len(active) < TOP_K * 2:
             continue
         zm = z_norm([f["ret_84b"] / f["vol_84"] for _, f in active])
         zf = z_norm([f["f_24h"] for _, f in active])
