@@ -1,0 +1,548 @@
+{
+  "initial_capital": 300.0,
+  "arena_rebalance_count": 1,
+  "last_rebalance_ts": 1797798744382,
+  "last_evolution_rebal": 0,
+  "evolutions_count": 0,
+  "ai_spend_usd": 0.000576,
+  "crowned_king": "alpha_king",
+  "last_regime": {
+    "regime": "SQUEEZE_ROTATION",
+    "confidence": 0.63,
+    "macro_thesis": "BTC compresso a 46.854$ (-0.11% 24h, -2.29% 7d, +0.39% 14d) con distanza EMA42 di soli 0.66 ATR, ma breadth eccezionale all'87.1% sopra EMA42 e dispersione cross-sectional 14d a 9.6: il capitale ruota aggressivamente nelle alt mentre l'indice resta in balia dei range. Funding medio 24h a +0.0174% (mite, non surriscaldato) conferma leva contenuta e assenza di squeeze estremo; leadership LTC +29.3%, WLD +19.3%, PEPE +16.1% contro OP -7.8%, ONDO -15.6%, NEAR -21.6% delinea rotazione settoriale netta, non trend direzionale.",
+    "risk_warning": "Rischio sicurezza/exchange elevato: furti crypto record 10 mld$ 2026 con quota nordcoreana dominante, Binance restringe i trasferimenti verso KuCoin per sanzioni UE, breach dati cliente Coinbase; ansia quantistica su wallet ETH/Base/Arbitrum verso 20",
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "cost_usd": 0.000576,
+    "error": ""
+  },
+  "last_apex_weights": {
+    "alpha_king": 0.211,
+    "scavenger_carry": 0.1661,
+    "cheetah_fast": 0.2233,
+    "rhino_volparity": 0.2029,
+    "mutant_slot": 0.1967
+  },
+  "last_evolution_event": null,
+  "species": [
+    {
+      "id": "alpha_king",
+      "name": "Alpha #6 (Re)",
+      "archetype": "Balanced Momentum + Carry + Trap",
+      "protected": true,
+      "generation": 1,
+      "dna": {
+        "lookback_bars": 84,
+        "smooth_bars": 3,
+        "top_k": 5,
+        "keep_k": 9,
+        "w_mom": 0.6,
+        "w_fund": -0.25,
+        "w_trap": -0.25,
+        "w_rev": 0.0,
+        "weighting": "equal"
+      },
+      "born_utc": "2026-12-20 20:32 UTC",
+      "portfolio": {
+        "initial_capital": 300.0,
+        "wallet_balance": 299.8650073179274,
+        "last_equity": 299.8382,
+        "peak_equity": 300.0,
+        "max_dd_pct": 0.0539,
+        "total_fees_eur": 0.135,
+        "total_spread_eur": 0.0268,
+        "total_funding_eur": 0.0,
+        "rebalance_count": 1,
+        "win_periods": 0,
+        "period_returns": [],
+        "longs": [
+          "PEPE",
+          "LTC",
+          "ETH",
+          "ARB",
+          "BTC"
+        ],
+        "shorts": [
+          "NEAR",
+          "SUI",
+          "ONDO",
+          "DOGE",
+          "XRP"
+        ],
+        "positions": {
+          "ARB": {
+            "qty": 268.70885395673787,
+            "entry_px": 0.11165
+          },
+          "BTC": {
+            "qty": 0.000641724270332766,
+            "entry_px": 46749.1
+          },
+          "DOGE": {
+            "qty": -605.3879527797396,
+            "entry_px": 0.04955
+          },
+          "ETH": {
+            "qty": 0.019359897263478525,
+            "entry_px": 1549.6
+          },
+          "LTC": {
+            "qty": 0.6862632963513667,
+            "entry_px": 43.72
+          },
+          "NEAR": {
+            "qty": -12.736149437486732,
+            "entry_px": 2.355
+          },
+          "ONDO": {
+            "qty": -154.20200462606013,
+            "entry_px": 0.1945
+          },
+          "PEPE": {
+            "qty": 7388161.702232457,
+            "entry_px": 4.0606e-06
+          },
+          "SUI": {
+            "qty": -50.441361916771754,
+            "entry_px": 0.5947
+          },
+          "XRP": {
+            "qty": -38.16065636328945,
+            "entry_px": 0.7861
+          }
+        }
+      }
+    },
+    {
+      "id": "scavenger_carry",
+      "name": "Scavenger (Bear/Carry)",
+      "archetype": "Heavy Funding Carry + Anti-Trap",
+      "protected": false,
+      "generation": 1,
+      "dna": {
+        "lookback_bars": 84,
+        "smooth_bars": 3,
+        "top_k": 5,
+        "keep_k": 9,
+        "w_mom": 0.3,
+        "w_fund": -0.45,
+        "w_trap": -0.35,
+        "w_rev": 0.0,
+        "weighting": "equal"
+      },
+      "born_utc": "2026-12-20 20:32 UTC",
+      "portfolio": {
+        "initial_capital": 300.0,
+        "wallet_balance": 299.865004072865,
+        "last_equity": 299.8368,
+        "peak_equity": 300.0,
+        "max_dd_pct": 0.0544,
+        "total_fees_eur": 0.135,
+        "total_spread_eur": 0.0282,
+        "total_funding_eur": 0.0,
+        "rebalance_count": 1,
+        "win_periods": 0,
+        "period_returns": [],
+        "longs": [
+          "PEPE",
+          "ETH",
+          "ARB",
+          "BTC",
+          "ONDO"
+        ],
+        "shorts": [
+          "SUI",
+          "NEAR",
+          "UNI",
+          "FIL",
+          "DOGE"
+        ],
+        "positions": {
+          "ARB": {
+            "qty": 268.70885395673787,
+            "entry_px": 0.11165
+          },
+          "BTC": {
+            "qty": 0.000641724270332766,
+            "entry_px": 46749.1
+          },
+          "DOGE": {
+            "qty": -605.3879527797396,
+            "entry_px": 0.04955
+          },
+          "ETH": {
+            "qty": 0.019359897263478525,
+            "entry_px": 1549.6
+          },
+          "FIL": {
+            "qty": -66.32032718028076,
+            "entry_px": 0.4523
+          },
+          "NEAR": {
+            "qty": -12.736149437486732,
+            "entry_px": 2.355
+          },
+          "ONDO": {
+            "qty": 154.20200462606013,
+            "entry_px": 0.1946
+          },
+          "PEPE": {
+            "qty": 7388161.702232457,
+            "entry_px": 4.0606e-06
+          },
+          "SUI": {
+            "qty": -50.441361916771754,
+            "entry_px": 0.5947
+          },
+          "UNI": {
+            "qty": -6.739301359092441,
+            "entry_px": 4.451
+          }
+        }
+      }
+    },
+    {
+      "id": "cheetah_fast",
+      "name": "Cheetah (Fast 7d)",
+      "archetype": "Fast Relative Momentum Rotator",
+      "protected": false,
+      "generation": 1,
+      "dna": {
+        "lookback_bars": 42,
+        "smooth_bars": 2,
+        "top_k": 5,
+        "keep_k": 8,
+        "w_mom": 0.65,
+        "w_fund": -0.15,
+        "w_trap": -0.2,
+        "w_rev": 0.0,
+        "weighting": "score_tilt"
+      },
+      "born_utc": "2026-12-20 20:32 UTC",
+      "portfolio": {
+        "initial_capital": 300.0,
+        "wallet_balance": 299.8650043823555,
+        "last_equity": 299.8344,
+        "peak_equity": 300.0,
+        "max_dd_pct": 0.0552,
+        "total_fees_eur": 0.135,
+        "total_spread_eur": 0.0306,
+        "total_funding_eur": 0.0,
+        "rebalance_count": 1,
+        "win_periods": 0,
+        "period_returns": [],
+        "longs": [
+          "ARB",
+          "PEPE",
+          "UNI",
+          "ETH",
+          "WLD"
+        ],
+        "shorts": [
+          "NEAR",
+          "ONDO",
+          "XRP",
+          "SUI",
+          "BTC"
+        ],
+        "positions": {
+          "ARB": {
+            "qty": 318.0635414181795,
+            "entry_px": 0.11165
+          },
+          "BTC": {
+            "qty": -0.0005238565472104212,
+            "entry_px": 46749.0
+          },
+          "ETH": {
+            "qty": 0.01758194751479172,
+            "entry_px": 1549.6
+          },
+          "NEAR": {
+            "qty": -15.075442191310826,
+            "entry_px": 2.355
+          },
+          "ONDO": {
+            "qty": -168.3634132141677,
+            "entry_px": 0.1945
+          },
+          "PEPE": {
+            "qty": 8066666.348355846,
+            "entry_px": 4.0606e-06
+          },
+          "SUI": {
+            "qty": -45.808991944823326,
+            "entry_px": 0.5947
+          },
+          "UNI": {
+            "qty": 6.739301359092441,
+            "entry_px": 4.452
+          },
+          "WLD": {
+            "qty": 99.8157567490008,
+            "entry_px": 0.2454
+          },
+          "XRP": {
+            "qty": -38.16065636328945,
+            "entry_px": 0.7861
+          }
+        }
+      }
+    },
+    {
+      "id": "rhino_volparity",
+      "name": "Rhino (Vol-Parity)",
+      "archetype": "Inverse-Volatility Defensive XSec",
+      "protected": false,
+      "generation": 1,
+      "dna": {
+        "lookback_bars": 84,
+        "smooth_bars": 3,
+        "top_k": 5,
+        "keep_k": 9,
+        "w_mom": 0.55,
+        "w_fund": -0.25,
+        "w_trap": -0.2,
+        "w_rev": 0.0,
+        "weighting": "inv_vol"
+      },
+      "born_utc": "2026-12-20 20:32 UTC",
+      "portfolio": {
+        "initial_capital": 300.0,
+        "wallet_balance": 299.86500440810045,
+        "last_equity": 299.835,
+        "peak_equity": 300.0,
+        "max_dd_pct": 0.055,
+        "total_fees_eur": 0.135,
+        "total_spread_eur": 0.03,
+        "total_funding_eur": 0.0,
+        "rebalance_count": 1,
+        "win_periods": 0,
+        "period_returns": [],
+        "longs": [
+          "PEPE",
+          "LTC",
+          "ETH",
+          "ARB",
+          "WLD"
+        ],
+        "shorts": [
+          "NEAR",
+          "SUI",
+          "ONDO",
+          "DOGE",
+          "XRP"
+        ],
+        "positions": {
+          "ARB": {
+            "qty": 272.2445098123597,
+            "entry_px": 0.11165
+          },
+          "DOGE": {
+            "qty": -635.9155121927797,
+            "entry_px": 0.04955
+          },
+          "ETH": {
+            "qty": 0.020598100305505813,
+            "entry_px": 1549.6
+          },
+          "LTC": {
+            "qty": 0.8207422329452368,
+            "entry_px": 43.72
+          },
+          "NEAR": {
+            "qty": -9.666914536479185,
+            "entry_px": 2.355
+          },
+          "ONDO": {
+            "qty": -137.07653950232728,
+            "entry_px": 0.1945
+          },
+          "PEPE": {
+            "qty": 7759401.48059687,
+            "entry_px": 4.0606e-06
+          },
+          "SUI": {
+            "qty": -51.77496240683276,
+            "entry_px": 0.5947
+          },
+          "WLD": {
+            "qty": 82.74042822029821,
+            "entry_px": 0.2454
+          },
+          "XRP": {
+            "qty": -48.661692998751526,
+            "entry_px": 0.7861
+          }
+        }
+      }
+    },
+    {
+      "id": "mutant_slot",
+      "name": "Viper Gen-1 (Reversion+Carry)",
+      "archetype": "Squeeze-Aware Mean-Reversion Hybrid",
+      "protected": false,
+      "generation": 1,
+      "dna": {
+        "lookback_bars": 60,
+        "smooth_bars": 2,
+        "top_k": 5,
+        "keep_k": 9,
+        "w_mom": 0.45,
+        "w_fund": -0.25,
+        "w_trap": -0.2,
+        "w_rev": 0.15,
+        "weighting": "inv_vol"
+      },
+      "born_utc": "2026-12-20 20:32 UTC",
+      "portfolio": {
+        "initial_capital": 300.0,
+        "wallet_balance": 299.8650024873046,
+        "last_equity": 299.8401,
+        "peak_equity": 300.0,
+        "max_dd_pct": 0.0533,
+        "total_fees_eur": 0.135,
+        "total_spread_eur": 0.0249,
+        "total_funding_eur": 0.0,
+        "rebalance_count": 1,
+        "win_periods": 0,
+        "period_returns": [],
+        "longs": [
+          "PEPE",
+          "ARB",
+          "ETH",
+          "LTC",
+          "WLD"
+        ],
+        "shorts": [
+          "NEAR",
+          "SUI",
+          "XRP",
+          "DOGE",
+          "SOL"
+        ],
+        "positions": {
+          "ARB": {
+            "qty": 274.9001681773206,
+            "entry_px": 0.11165
+          },
+          "DOGE": {
+            "qty": -600.9016782857342,
+            "entry_px": 0.04955
+          },
+          "ETH": {
+            "qty": 0.021874097049716268,
+            "entry_px": 1549.6
+          },
+          "LTC": {
+            "qty": 0.815799052955556,
+            "entry_px": 43.72
+          },
+          "NEAR": {
+            "qty": -9.618780434098595,
+            "entry_px": 2.355
+          },
+          "PEPE": {
+            "qty": 7751330.750876825,
+            "entry_px": 4.0606e-06
+          },
+          "SOL": {
+            "qty": -0.5225190941439292,
+            "entry_px": 60.27
+          },
+          "SUI": {
+            "qty": -47.11107141399335,
+            "entry_px": 0.5947
+          },
+          "WLD": {
+            "qty": 74.48729417429361,
+            "entry_px": 0.24539999999999998
+          },
+          "XRP": {
+            "qty": -48.40187228522968,
+            "entry_px": 0.7861
+          }
+        }
+      }
+    }
+  ],
+  "apex_meta": {
+    "initial_capital": 300.0,
+    "wallet_balance": 299.86836524588796,
+    "last_equity": 299.8419,
+    "peak_equity": 300.0,
+    "max_dd_pct": 0.0527,
+    "total_fees_eur": 0.1316,
+    "total_spread_eur": 0.0264,
+    "total_funding_eur": 0.0,
+    "rebalance_count": 1,
+    "win_periods": 0,
+    "period_returns": [],
+    "longs": [
+      "ARB",
+      "PEPE",
+      "ETH",
+      "LTC",
+      "WLD",
+      "BTC"
+    ],
+    "shorts": [
+      "SUI",
+      "NEAR",
+      "XRP",
+      "DOGE",
+      "ONDO",
+      "SOL"
+    ],
+    "positions": {
+      "ARB": {
+        "qty": 313.9717697970936,
+        "entry_px": 0.11165000000000001
+      },
+      "BTC": {
+        "qty": 0.00013935643427617683,
+        "entry_px": 46749.1
+      },
+      "DOGE": {
+        "qty": -530.0578531768473,
+        "entry_px": 0.04955
+      },
+      "ETH": {
+        "qty": 0.02196922618499542,
+        "entry_px": 1549.6
+      },
+      "LTC": {
+        "qty": 0.5259127474119218,
+        "entry_px": 43.72
+      },
+      "NEAR": {
+        "qty": -13.401561670782042,
+        "entry_px": 2.355
+      },
+      "ONDO": {
+        "qty": -80.62849144614594,
+        "entry_px": 0.1945
+      },
+      "PEPE": {
+        "qty": 8568060.653703043,
+        "entry_px": 4.0606e-06
+      },
+      "SOL": {
+        "qty": -0.11456825156643546,
+        "entry_px": 60.27
+      },
+      "SUI": {
+        "qty": -54.64532044374713,
+        "entry_px": 0.5947
+      },
+      "WLD": {
+        "qty": 59.89117268353327,
+        "entry_px": 0.2454
+      },
+      "XRP": {
+        "qty": -40.092703484501826,
+        "entry_px": 0.7861
+      }
+    }
+  },
+  "graveyard": []
+}

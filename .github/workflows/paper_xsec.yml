@@ -41,17 +41,30 @@ jobs:
           fi
           python paper_bot_xsec_ai.py --status
 
-      - name: Commit state & history (Bot A + Bot B)
+      - name: Run Jungle Arena (5 Species + Apex Meta + Evolution)
+        working-directory: openevolve_giungla
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          DEEPSEEK_MODEL: "deepseek/deepseek-v4.1-flash-1214"
+        run: |
+          if [ ! -f jungle_arena_state.json ]; then
+            python jungle_arena.py --init --capital 300 --rebalance
+          else
+            python jungle_arena.py --rebalance
+          fi
+          python jungle_arena.py --status
+
+      - name: Commit state & history (Bot A + Bot B + Jungle Arena)
         id: commit_step
         working-directory: openevolve_giungla
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add paper_xsec_state.json paper_xsec_history.csv paper_xsec_ai_state.json paper_xsec_ai_history.csv paper_xsec_ai_decisions.jsonl
+          git add paper_xsec_state.json paper_xsec_history.csv paper_xsec_ai_state.json paper_xsec_ai_history.csv paper_xsec_ai_decisions.jsonl jungle_arena_state.json jungle_arena_history.csv jungle_evolution_log.jsonl
           if git diff --cached --quiet; then
             echo "changed=false" >> $GITHUB_OUTPUT
           else
-            git commit -m "chore: paper rebalance A/B update"
+            git commit -m "chore: paper rebalance A/B + Jungle Arena update"
             git push
             echo "changed=true" >> $GITHUB_OUTPUT
           fi
