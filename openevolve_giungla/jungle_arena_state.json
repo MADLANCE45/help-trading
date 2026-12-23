@@ -1,26 +1,26 @@
 {
   "initial_capital": 300.0,
-  "arena_rebalance_count": 1,
-  "last_rebalance_ts": 1797798744382,
+  "arena_rebalance_count": 2,
+  "last_rebalance_ts": 1798040208760,
   "last_evolution_rebal": 0,
   "evolutions_count": 0,
-  "ai_spend_usd": 0.000576,
+  "ai_spend_usd": 0.001368,
   "crowned_king": "alpha_king",
   "last_regime": {
     "regime": "SQUEEZE_ROTATION",
-    "confidence": 0.63,
-    "macro_thesis": "BTC compresso a 46.854$ (-0.11% 24h, -2.29% 7d, +0.39% 14d) con distanza EMA42 di soli 0.66 ATR, ma breadth eccezionale all'87.1% sopra EMA42 e dispersione cross-sectional 14d a 9.6: il capitale ruota aggressivamente nelle alt mentre l'indice resta in balia dei range. Funding medio 24h a +0.0174% (mite, non surriscaldato) conferma leva contenuta e assenza di squeeze estremo; leadership LTC +29.3%, WLD +19.3%, PEPE +16.1% contro OP -7.8%, ONDO -15.6%, NEAR -21.6% delinea rotazione settoriale netta, non trend direzionale.",
-    "risk_warning": "Rischio sicurezza/exchange elevato: furti crypto record 10 mld$ 2026 con quota nordcoreana dominante, Binance restringe i trasferimenti verso KuCoin per sanzioni UE, breach dati cliente Coinbase; ansia quantistica su wallet ETH/Base/Arbitrum verso 20",
+    "confidence": 0.62,
+    "macro_thesis": "BTC rimbalza a $47.2K (+4.33% 24h, +7.43% 7d) dopo un -2.77% su 14d, ma la breadth resta neutra al 48.4% sopra EMA42 e il funding medio \u00e8 compresso a 0.0041%: nessuna leva euforica, solo rotazione. La dispersione cross-sectional a 9.69 \u00e8 elevata con leadership concentrata (WLD +21%, LTC +17.8%, FIL +13.1% su 14d) contro distruzioni marcate (ONDO -32%, NEAR -22.3%), tipico di squeeze rotation dove i capitali ruotano tra vincenti e perdenti senza trend direzionale pulito. Il quadro \u00e8 da mercato in compressione con rotazione settoriale, non da trend pulito n\u00e9 da panico.",
+    "risk_warning": "Paribu hot wallet theft $13.6M (rischio exchange/security); narrativa post-quantum (Anthropic/BTC $49K poi ritracciato) pu\u00f2 innescare spike di volatilit\u00e0; Cina intensifica crackdown su mining/rig. Nessun evento macro FOMC/CPI imminente segnalato.",
     "model": "deepseek/deepseek-v4.1-flash-1214",
-    "cost_usd": 0.000576,
+    "cost_usd": 0.000792,
     "error": ""
   },
   "last_apex_weights": {
-    "alpha_king": 0.211,
-    "scavenger_carry": 0.1661,
-    "cheetah_fast": 0.2233,
-    "rhino_volparity": 0.2029,
-    "mutant_slot": 0.1967
+    "alpha_king": 0.2195,
+    "scavenger_carry": 0.1407,
+    "cheetah_fast": 0.2104,
+    "rhino_volparity": 0.2283,
+    "mutant_slot": 0.2012
   },
   "last_evolution_event": null,
   "species": [
@@ -44,29 +44,31 @@
       "born_utc": "2026-12-20 20:32 UTC",
       "portfolio": {
         "initial_capital": 300.0,
-        "wallet_balance": 299.8650073179274,
-        "last_equity": 299.8382,
-        "peak_equity": 300.0,
+        "wallet_balance": 300.22562821471627,
+        "last_equity": 305.6364,
+        "peak_equity": 305.6364334986458,
         "max_dd_pct": 0.0539,
-        "total_fees_eur": 0.135,
-        "total_spread_eur": 0.0268,
-        "total_funding_eur": 0.0,
-        "rebalance_count": 1,
-        "win_periods": 0,
-        "period_returns": [],
+        "total_fees_eur": 0.1921,
+        "total_spread_eur": 0.0383,
+        "total_funding_eur": -0.0675,
+        "rebalance_count": 2,
+        "win_periods": 1,
+        "period_returns": [
+          1.934
+        ],
         "longs": [
-          "PEPE",
           "LTC",
+          "PEPE",
           "ETH",
           "ARB",
-          "BTC"
+          "WLD"
         ],
         "shorts": [
           "NEAR",
-          "SUI",
           "ONDO",
-          "DOGE",
-          "XRP"
+          "XRP",
+          "SUI",
+          "BTC"
         ],
         "positions": {
           "ARB": {
@@ -74,12 +76,8 @@
             "entry_px": 0.11165
           },
           "BTC": {
-            "qty": 0.000641724270332766,
-            "entry_px": 46749.1
-          },
-          "DOGE": {
-            "qty": -605.3879527797396,
-            "entry_px": 0.04955
+            "qty": -0.0006599000389514873,
+            "entry_px": 46325.9
           },
           "ETH": {
             "qty": 0.019359897263478525,
@@ -94,8 +92,8 @@
             "entry_px": 2.355
           },
           "ONDO": {
-            "qty": -154.20200462606013,
-            "entry_px": 0.1945
+            "qty": -197.54763301754218,
+            "entry_px": 0.1857671390508243
           },
           "PEPE": {
             "qty": 7388161.702232457,
@@ -108,6 +106,10 @@
           "XRP": {
             "qty": -38.16065636328945,
             "entry_px": 0.7861
+          },
+          "WLD": {
+            "qty": 123.99308947258021,
+            "entry_px": 0.2466
           }
         }
       }
@@ -132,29 +134,31 @@
       "born_utc": "2026-12-20 20:32 UTC",
       "portfolio": {
         "initial_capital": 300.0,
-        "wallet_balance": 299.865004072865,
-        "last_equity": 299.8368,
+        "wallet_balance": 301.2106061456639,
+        "last_equity": 296.7614,
         "peak_equity": 300.0,
-        "max_dd_pct": 0.0544,
-        "total_fees_eur": 0.135,
-        "total_spread_eur": 0.0282,
-        "total_funding_eur": 0.0,
-        "rebalance_count": 1,
+        "max_dd_pct": 1.0795,
+        "total_fees_eur": 0.1905,
+        "total_spread_eur": 0.0395,
+        "total_funding_eur": 0.1159,
+        "rebalance_count": 2,
         "win_periods": 0,
-        "period_returns": [],
+        "period_returns": [
+          -1.026
+        ],
         "longs": [
           "PEPE",
+          "ONDO",
           "ETH",
           "ARB",
-          "BTC",
-          "ONDO"
+          "WLD"
         ],
         "shorts": [
-          "SUI",
           "NEAR",
-          "UNI",
           "FIL",
-          "DOGE"
+          "SUI",
+          "DOGE",
+          "BTC"
         ],
         "positions": {
           "ARB": {
@@ -162,8 +166,8 @@
             "entry_px": 0.11165
           },
           "BTC": {
-            "qty": 0.000641724270332766,
-            "entry_px": 46749.1
+            "qty": -0.0006407386163272332,
+            "entry_px": 46325.9
           },
           "DOGE": {
             "qty": -605.3879527797396,
@@ -182,8 +186,8 @@
             "entry_px": 2.355
           },
           "ONDO": {
-            "qty": 154.20200462606013,
-            "entry_px": 0.1946
+            "qty": 191.8114707789634,
+            "entry_px": 0.18679620835601393
           },
           "PEPE": {
             "qty": 7388161.702232457,
@@ -193,9 +197,9 @@
             "qty": -50.441361916771754,
             "entry_px": 0.5947
           },
-          "UNI": {
-            "qty": -6.739301359092441,
-            "entry_px": 4.451
+          "WLD": {
+            "qty": 120.39271994745322,
+            "entry_px": 0.2466
           }
         }
       }
@@ -220,38 +224,36 @@
       "born_utc": "2026-12-20 20:32 UTC",
       "portfolio": {
         "initial_capital": 300.0,
-        "wallet_balance": 299.8650043823555,
-        "last_equity": 299.8344,
-        "peak_equity": 300.0,
+        "wallet_balance": 298.83245994586474,
+        "last_equity": 305.9398,
+        "peak_equity": 305.9398358429896,
         "max_dd_pct": 0.0552,
-        "total_fees_eur": 0.135,
-        "total_spread_eur": 0.0306,
-        "total_funding_eur": 0.0,
-        "rebalance_count": 1,
-        "win_periods": 0,
-        "period_returns": [],
+        "total_fees_eur": 0.1986,
+        "total_spread_eur": 0.0463,
+        "total_funding_eur": -0.02,
+        "rebalance_count": 2,
+        "win_periods": 1,
+        "period_returns": [
+          2.036
+        ],
         "longs": [
-          "ARB",
-          "PEPE",
+          "WLD",
           "UNI",
+          "PEPE",
           "ETH",
-          "WLD"
+          "DOGE"
         ],
         "shorts": [
-          "NEAR",
           "ONDO",
+          "NEAR",
+          "BTC",
           "XRP",
-          "SUI",
-          "BTC"
+          "LTC"
         ],
         "positions": {
-          "ARB": {
-            "qty": 318.0635414181795,
-            "entry_px": 0.11165
-          },
           "BTC": {
-            "qty": -0.0005238565472104212,
-            "entry_px": 46749.0
+            "qty": -0.0006605783460798114,
+            "entry_px": 46661.42977695994
           },
           "ETH": {
             "qty": 0.01758194751479172,
@@ -262,28 +264,32 @@
             "entry_px": 2.355
           },
           "ONDO": {
-            "qty": -168.3634132141677,
-            "entry_px": 0.1945
+            "qty": -234.07224648464083,
+            "entry_px": 0.18332733171727633
           },
           "PEPE": {
             "qty": 8066666.348355846,
             "entry_px": 4.0606e-06
           },
-          "SUI": {
-            "qty": -45.808991944823326,
-            "entry_px": 0.5947
-          },
           "UNI": {
-            "qty": 6.739301359092441,
-            "entry_px": 4.452
+            "qty": 7.918544800933071,
+            "entry_px": 4.4174501571456934
           },
           "WLD": {
-            "qty": 99.8157567490008,
-            "entry_px": 0.2454
+            "qty": 146.91819161832555,
+            "entry_px": 0.24578472377872732
           },
           "XRP": {
             "qty": -38.16065636328945,
             "entry_px": 0.7861
+          },
+          "DOGE": {
+            "qty": 517.2618018356746,
+            "entry_px": 0.0483
+          },
+          "LTC": {
+            "qty": -0.6020281653127824,
+            "entry_px": 41.49
           }
         }
       }
@@ -308,38 +314,36 @@
       "born_utc": "2026-12-20 20:32 UTC",
       "portfolio": {
         "initial_capital": 300.0,
-        "wallet_balance": 299.86500440810045,
-        "last_equity": 299.835,
-        "peak_equity": 300.0,
+        "wallet_balance": 300.6081228551839,
+        "last_equity": 304.6171,
+        "peak_equity": 304.617059966104,
         "max_dd_pct": 0.055,
-        "total_fees_eur": 0.135,
-        "total_spread_eur": 0.03,
-        "total_funding_eur": 0.0,
-        "rebalance_count": 1,
-        "win_periods": 0,
-        "period_returns": [],
+        "total_fees_eur": 0.1641,
+        "total_spread_eur": 0.0332,
+        "total_funding_eur": -0.0227,
+        "rebalance_count": 2,
+        "win_periods": 1,
+        "period_returns": [
+          1.595
+        ],
         "longs": [
-          "PEPE",
+          "WLD",
           "LTC",
+          "PEPE",
           "ETH",
-          "ARB",
-          "WLD"
+          "ARB"
         ],
         "shorts": [
           "NEAR",
-          "SUI",
           "ONDO",
-          "DOGE",
-          "XRP"
+          "XRP",
+          "SUI",
+          "BTC"
         ],
         "positions": {
           "ARB": {
             "qty": 272.2445098123597,
             "entry_px": 0.11165
-          },
-          "DOGE": {
-            "qty": -635.9155121927797,
-            "entry_px": 0.04955
           },
           "ETH": {
             "qty": 0.020598100305505813,
@@ -372,6 +376,10 @@
           "XRP": {
             "qty": -48.661692998751526,
             "entry_px": 0.7861
+          },
+          "BTC": {
+            "qty": -0.0007331124774584471,
+            "entry_px": 46325.90000000001
           }
         }
       }
@@ -396,27 +404,29 @@
       "born_utc": "2026-12-20 20:32 UTC",
       "portfolio": {
         "initial_capital": 300.0,
-        "wallet_balance": 299.8650024873046,
-        "last_equity": 299.8401,
-        "peak_equity": 300.0,
+        "wallet_balance": 299.9116752424726,
+        "last_equity": 300.0477,
+        "peak_equity": 300.047721672461,
         "max_dd_pct": 0.0533,
-        "total_fees_eur": 0.135,
-        "total_spread_eur": 0.0249,
-        "total_funding_eur": 0.0,
-        "rebalance_count": 1,
-        "win_periods": 0,
-        "period_returns": [],
+        "total_fees_eur": 0.1375,
+        "total_spread_eur": 0.0256,
+        "total_funding_eur": 0.0491,
+        "rebalance_count": 2,
+        "win_periods": 1,
+        "period_returns": [
+          0.069
+        ],
         "longs": [
+          "WLD",
           "PEPE",
-          "ARB",
-          "ETH",
           "LTC",
-          "WLD"
+          "ARB",
+          "ETH"
         ],
         "shorts": [
           "NEAR",
-          "SUI",
           "XRP",
+          "SUI",
           "DOGE",
           "SOL"
         ],
@@ -434,8 +444,8 @@
             "entry_px": 1549.6
           },
           "LTC": {
-            "qty": 0.815799052955556,
-            "entry_px": 43.72
+            "qty": 0.9479213576333783,
+            "entry_px": 43.410573997491674
           },
           "NEAR": {
             "qty": -9.618780434098595,
@@ -467,44 +477,42 @@
   ],
   "apex_meta": {
     "initial_capital": 300.0,
-    "wallet_balance": 299.86836524588796,
-    "last_equity": 299.8419,
-    "peak_equity": 300.0,
+    "wallet_balance": 299.92087599933336,
+    "last_equity": 303.1603,
+    "peak_equity": 303.16033838235217,
     "max_dd_pct": 0.0527,
-    "total_fees_eur": 0.1316,
-    "total_spread_eur": 0.0264,
-    "total_funding_eur": 0.0,
-    "rebalance_count": 1,
-    "win_periods": 0,
-    "period_returns": [],
+    "total_fees_eur": 0.1715,
+    "total_spread_eur": 0.0333,
+    "total_funding_eur": 0.0052,
+    "rebalance_count": 2,
+    "win_periods": 1,
+    "period_returns": [
+      1.107
+    ],
     "longs": [
-      "ARB",
       "PEPE",
       "ETH",
-      "LTC",
       "WLD",
-      "BTC"
+      "ARB",
+      "LTC",
+      "UNI"
     ],
     "shorts": [
-      "SUI",
-      "NEAR",
       "XRP",
-      "DOGE",
+      "NEAR",
+      "BTC",
+      "SUI",
       "ONDO",
       "SOL"
     ],
     "positions": {
       "ARB": {
-        "qty": 313.9717697970936,
+        "qty": 252.2697418862339,
         "entry_px": 0.11165000000000001
       },
       "BTC": {
-        "qty": 0.00013935643427617683,
-        "entry_px": 46749.1
-      },
-      "DOGE": {
-        "qty": -530.0578531768473,
-        "entry_px": 0.04955
+        "qty": -0.0005978796771210742,
+        "entry_px": 46325.9
       },
       "ETH": {
         "qty": 0.02196922618499542,
@@ -535,12 +543,16 @@
         "entry_px": 0.5947
       },
       "WLD": {
-        "qty": 59.89117268353327,
-        "entry_px": 0.2454
+        "qty": 119.80924546925766,
+        "entry_px": 0.2460001347146562
       },
       "XRP": {
         "qty": -40.092703484501826,
         "entry_px": 0.7861
+      },
+      "UNI": {
+        "qty": 1.827553273240535,
+        "entry_px": 4.22
       }
     }
   },
