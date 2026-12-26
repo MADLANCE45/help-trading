@@ -1,26 +1,26 @@
 {
   "initial_capital": 300.0,
   "leverage": 1.0,
-  "wallet_balance": 302.94711766662414,
+  "wallet_balance": 303.63437949514787,
   "peak_equity": 313.1671054840097,
   "max_dd_pct": 1.3286868605888207,
-  "last_rebalance_ts": 1798126215951,
-  "rebalance_count": 5,
-  "ai_spend_usd": 0.005747,
+  "last_rebalance_ts": 1798296367426,
+  "rebalance_count": 6,
+  "ai_spend_usd": 0.007346,
   "ai_vetoes_total": 0,
   "longs": [
     "WLD",
-    "LTC",
+    "UNI",
     "PEPE",
-    "FIL",
-    "UNI"
+    "LTC",
+    "ETH"
   ],
   "shorts": [
     "NEAR",
-    "XRP",
-    "BTC",
     "SUI",
-    "DOGE"
+    "DOGE",
+    "XRP",
+    "BTC"
   ],
   "positions": {
     "BTC": {
@@ -47,10 +47,6 @@
       "qty": -40.8802888873748,
       "entry_px": 0.7338
     },
-    "FIL": {
-      "qty": 70.73745518852262,
-      "entry_px": 0.4306
-    },
     "DOGE": {
       "qty": -622.9215504819244,
       "entry_px": 0.04994
@@ -62,7 +58,11 @@
     "UNI": {
       "qty": 6.875981123381048,
       "entry_px": 4.495
+    },
+    "ETH": {
+      "qty": 0.019654516843916777,
+      "entry_px": 1576.35
     }
   },
-  "last_equity": 309.0061
+  "last_equity": 309.7914
 }
